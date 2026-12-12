@@ -219,6 +219,19 @@
     padding:16px;
   }
   .card.is-cancelled{opacity:.7}
+  .card.is-pix-locked{border-color:#e8c95a; box-shadow:0 0 0 2px #fff0c2, var(--shadow-sm)}
+  .pix-seal{
+    margin-top:10px;
+    background:#fff0c2; color:#7a5200;
+    border:1px solid #e8c95a; border-radius:12px;
+    padding:10px 12px;
+    font-family:"Baloo 2", system-ui, sans-serif;
+    font-weight:800; font-size:.95rem; line-height:1.35;
+  }
+  .pix-hint{
+    margin-top:8px; font-size:.82rem; font-weight:600; color:#7a5200; line-height:1.4;
+  }
+  .btn-next:disabled{background:#d9c7ae; color:#7a5c50; cursor:not-allowed}
   .card-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
   .card-main{min-width:0}
   .card-name{
@@ -626,6 +639,12 @@
   }
   function isRetirada(tipo){
     return normKey(tipo).indexOf("retirada") > -1 || normKey(tipo).indexOf("retirar") > -1;
+  }
+  function isPixAntecipado(o){
+    return normKey(o.pagamento).indexOf("pagamento antecipado") > -1;
+  }
+  function isPixLocked(o){
+    return isPixAntecipado(o) && !o.pago && o.status !== "entregue" && o.status !== "cancelado";
   }
   function waLink(raw){
     var d = String(raw || "").replace(/\D/g,"");
@@ -1402,7 +1421,8 @@
     var next = nextAction(o);
     var wa = waLink(o.whatsapp);
     var cancelled = o.status === "cancelado";
-    var html = '<article class="card' + (cancelled ? " is-cancelled" : "") + '" data-id="' + esc(o.id) + '">';
+    var pixLocked = isPixLocked(o);
+    var html = '<article class="card' + (cancelled ? " is-cancelled" : "") + (pixLocked ? " is-pix-locked" : "") + '" data-id="' + esc(o.id) + '">';
     html += '<div class="card-head"><div class="card-main">';
     html += '<h2 class="card-name">' + esc(o.cliente) + '</h2>';
     if(o.codigo) html += '<p class="code-row"><span class="code-pill">Pedido · ' + esc(o.codigo) + '</span></p>';
@@ -1415,11 +1435,19 @@
     if(o.tipo) html += '<span>' + (retirada ? icon("check", 16) + 'Retirada' : icon("pin", 16) + 'Entrega') + '</span>';
     if(o.pagamento) html += '<span>' + esc(o.pagamento) + '</span>';
     html += '</div>';
+    if(pixLocked) html += '<div class="pix-seal" role="status">⏳ Aguardando Pix antecipado — não preparar ainda</div>';
     if(next || canCancel(o)){
       html += '<div class="actions" data-actions>';
-      if(next) html += '<button type="button" class="btn btn-next" data-act="next" data-to="' + next.to + '">' + next.label + ' ' + icon("arrow", 16) + '</button>';
+      if(next){
+        if(pixLocked){
+          html += '<button type="button" class="btn btn-next" data-act="next" data-to="' + next.to + '" disabled aria-disabled="true" title="Bloqueado até o pagamento ser marcado como recebido">' + next.label + ' ' + icon("arrow", 16) + '</button>';
+        } else {
+          html += '<button type="button" class="btn btn-next" data-act="next" data-to="' + next.to + '">' + next.label + ' ' + icon("arrow", 16) + '</button>';
+        }
+      }
       if(canCancel(o)) html += '<button type="button" class="btn btn-cancel" data-act="cancel">' + icon("ban", 16) + 'Cancelar</button>';
       html += '</div>';
+      if(pixLocked) html += '<p class="pix-hint">O botão de avançar libera assim que você marcar <b>“Pagamento recebido”</b> aqui embaixo.</p>';
     }
     html += '<div class="card-foot">';
     html += '<span class="pill st-' + esc(o.status) + '">' + esc(stLabel) + '</span>';
@@ -1682,6 +1710,10 @@
     if(!o) return;
     var act = btn.getAttribute("data-act");
     if(act === "next"){
+      if(isPixLocked(o)){
+        showToast("Pedido aguardando Pix antecipado — marque “Pagamento recebido” para liberar.");
+        return;
+      }
       btn.disabled = true;
       changeStatus(o, btn.getAttribute("data-to"));
     } else if(act === "pago"){
