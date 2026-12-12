@@ -1239,7 +1239,14 @@
         tempo_max: 60,
         avaliacao_ativo: true,
         fotos_ativo: true,
-        clube_ativo: true
+        clube_ativo: true,
+        /* Retirada com pagamento antecipado via Pix: chave
+           retirada_antecipado da aba Config. "sim" (padrão, também
+           quando a chave falta ou a leitura falha) = retirada só
+           aceita Pix antecipado. "nao" = retirada volta às formas
+           normais de pagamento (Pix, cartão, dinheiro, pagar na
+           retirada). Entrega nunca é afetada por esta chave. */
+        retirada_antecipado: true
       };
       var appliedCoupon = null; /* { code, percent } quando o cliente aplica um cupom válido */
 
@@ -1544,10 +1551,14 @@
 
       /* ---------- Entrega / retirada ---------- */
       function isPayOnDelivery() {
-        if (state.mode === "retirada") return false;
+        if (retiradaForcesPix()) return false;
         return state.pay === "Pagar na entrega" || state.pay === "Pagar na retirada";
       }
       function isRetiradaMode() { return state.mode === "retirada"; }
+      /* Retirada força Pix antecipado somente com a chave
+         retirada_antecipado ligada (padrão). Desligada, a retirada
+         usa as mesmas opções de pagamento da entrega. */
+      function retiradaForcesPix() { return state.mode === "retirada" && CONFIG.retirada_antecipado; }
       function payOnDeliveryLabel() {
         return state.mode === "retirada" ? "Pagar na retirada" : "Pagar na entrega";
       }
@@ -1563,7 +1574,7 @@
         if (lbl) lbl.textContent = state.mode === "retirada" ? "Como você vai pagar na retirada?" : "Como você vai pagar na entrega?";
       }
       function getPayLine() {
-        if (state.mode === "retirada") return "Pix — pagamento antecipado";
+        if (retiradaForcesPix()) return "Pix — pagamento antecipado";
         var troco = $("in-troco") ? $("in-troco").value.trim() : "";
         if (isPayOnDelivery()) {
           if (state.subPay) {
@@ -1608,7 +1619,7 @@
         var b2 = $("pixBoxFinal"); if (b2) b2.classList.toggle("show", isPix);
       }
       function updatePaymentUI() {
-        var retirada = isRetiradaMode();
+        var retirada = retiradaForcesPix();
         if (retirada) {
           state.pay = "Pix";
           state.subPay = "";
@@ -1880,6 +1891,9 @@
         applyPhotosVisibility();
         applyItemPhotos();
         applyItemAvailability();
+        /* Se a chave retirada_antecipado mudou com a página aberta,
+           as opções de pagamento da retirada atualizam na hora. */
+        if (typeof updatePaymentUI === "function") updatePaymentUI();
         renderStoreStatus();
         updateEta();
         renderBar();
@@ -1920,6 +1934,7 @@
           if ("avaliacao_ativo" in map) CONFIG.avaliacao_ativo = parseSim(map.avaliacao_ativo);
           if ("fotos_ativo" in map) CONFIG.fotos_ativo = parseSim(map.fotos_ativo);
           if ("clube_ativo" in map) CONFIG.clube_ativo = parseSim(map.clube_ativo);
+          if ("retirada_antecipado" in map) CONFIG.retirada_antecipado = parseSim(map.retirada_antecipado);
           Object.keys(ITEM_CONFIG_KEYS).forEach(function (id) {
             var k = ITEM_CONFIG_KEYS[id];
             if (k in map) itemOff[id] = !parseSim(map[k]);
@@ -2536,7 +2551,7 @@
           var obsParts = [];
           if (pendingCode) obsParts.push("Código: " + pendingCode);
           if (appliedCoupon && t.discount > 0) obsParts.push("Cupom " + appliedCoupon.code + " (-" + appliedCoupon.percent + "%)");
-          if (state.mode === "retirada") obsParts.push("Retirada — pagamento antecipado via Pix");
+          if (retiradaForcesPix()) obsParts.push("Retirada — pagamento antecipado via Pix");
           if (!isOpenNow()) obsParts.push("Encomenda agendada (fora do horário de atendimento)");
           var obsText = $("in-obs").value.trim();
           if (obsText) obsParts.push(obsText);
@@ -2595,7 +2610,7 @@
         }
         var payLine = getPayLine();
         lines.push("*Pagamento:* " + payLine);
-        if (state.mode === "retirada") lines.push("*Retirada com pagamento antecipado via Pix — pedido só confirmado após o pagamento.*");
+        if (retiradaForcesPix()) lines.push("*Retirada com pagamento antecipado via Pix — pedido só confirmado após o pagamento.*");
         var obs = $("in-obs").value.trim();
         if (obs) { lines.push(""); lines.push("*Observações:* " + obs); }
 
