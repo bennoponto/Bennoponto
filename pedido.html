@@ -292,6 +292,23 @@
         padding: 10px 14px; font-size: 0.92rem;
       }
       @media (prefers-color-scheme: dark) { .promo-note { background: #3a2c07; color: #ffd968; } }
+      .retirada-pix-note {
+        display: none; margin: 12px 0 0;
+        background: #eefaf2; color: #0d5c2c;
+        border: 2px solid var(--green); border-radius: 12px;
+        padding: 12px 14px; font-size: 0.95rem; font-weight: 700; line-height: 1.45;
+      }
+      .retirada-pix-note.show { display: block; }
+      .retirada-pix-note strong { color: #0d5c2c; }
+      @media (prefers-color-scheme: dark) { .retirada-pix-note { background: #14301d; color: #a8e6bc; } .retirada-pix-note strong { color: #5fd68b; } }
+      .pix-anticipado-aviso {
+        margin: 12px 0 0; padding: 10px 12px;
+        background: #fff4d6; color: #6b4a00;
+        border: 1.5px solid var(--yellow); border-radius: 10px;
+        font-size: 0.92rem; font-weight: 800; line-height: 1.45;
+      }
+      @media (prefers-color-scheme: dark) { .pix-anticipado-aviso { background: #3a2c07; color: #ffd968; } }
+      .pix-anticipado-aviso[hidden] { display: none; }
       .flavor-row {
         display: flex; align-items: center; justify-content: space-between; gap: 10px;
         padding: 9px 0; border-top: 1.5px dashed var(--line);
@@ -919,6 +936,7 @@
             <button type="button" data-pay="Dinheiro">Dinheiro</button>
             <button type="button" data-pay="Pagar na entrega" id="payOnDeliveryBtn">Pagar na entrega</button>
           </div>
+          <p class="retirada-pix-note" id="retiradaPixNote" role="note"><strong>Retirada com pagamento antecipado via Pix.</strong> Pedidos para retirada só são confirmados com o pagamento antecipado via Pix. Faça o Pix para a chave abaixo e, se puder, envie o comprovante pelo WhatsApp ao finalizar o pedido.</p>
 
           <div id="payOnDeliveryWrap">
             <p class="group-label" id="lbl-pay-delivery">Como você vai pagar na entrega?</p>
@@ -950,6 +968,7 @@
               <div><dt>Instituição</dt><dd>Caixa Econômica Federal</dd></div>
             </dl>
             <p class="pix-check">Confira se os dados batem antes de confirmar o Pix.</p>
+            <p class="pix-anticipado-aviso" data-pix-antecipado hidden>⚠️ Retirada: pagamento antecipado via Pix — seu pedido só é confirmado após o pagamento.</p>
           </div>
 
           <div id="trocoWrap">
@@ -1007,6 +1026,7 @@
               <div><dt>Instituição</dt><dd>Caixa Econômica Federal</dd></div>
             </dl>
             <p class="pix-check">Confira se os dados batem antes de confirmar o Pix.</p>
+            <p class="pix-anticipado-aviso" data-pix-antecipado hidden>⚠️ Retirada: pagamento antecipado via Pix — seu pedido só é confirmado após o pagamento.</p>
           </div>
 
           <button type="button" class="btn-send" id="waBtn1">
@@ -1524,8 +1544,10 @@
 
       /* ---------- Entrega / retirada ---------- */
       function isPayOnDelivery() {
+        if (state.mode === "retirada") return false;
         return state.pay === "Pagar na entrega" || state.pay === "Pagar na retirada";
       }
+      function isRetiradaMode() { return state.mode === "retirada"; }
       function payOnDeliveryLabel() {
         return state.mode === "retirada" ? "Pagar na retirada" : "Pagar na entrega";
       }
@@ -1541,6 +1563,7 @@
         if (lbl) lbl.textContent = state.mode === "retirada" ? "Como você vai pagar na retirada?" : "Como você vai pagar na entrega?";
       }
       function getPayLine() {
+        if (state.mode === "retirada") return "Pix — pagamento antecipado";
         var troco = $("in-troco") ? $("in-troco").value.trim() : "";
         if (isPayOnDelivery()) {
           if (state.subPay) {
@@ -1585,10 +1608,35 @@
         var b2 = $("pixBoxFinal"); if (b2) b2.classList.toggle("show", isPix);
       }
       function updatePaymentUI() {
+        var retirada = isRetiradaMode();
+        if (retirada) {
+          state.pay = "Pix";
+          state.subPay = "";
+          /* Limpa seleção das sub-opções de "pagar na entrega/retirada" */
+          var subPills = $("payOnDeliveryPills");
+          if (subPills) subPills.querySelectorAll("button").forEach(function (b) { b.classList.remove("on"); });
+        }
+        /* Mostra/esconde as opções de pagamento conforme o modo */
+        var pills = $("payPills");
+        if (pills) {
+          pills.querySelectorAll("button[data-pay]").forEach(function (b) {
+            var isPixBtn = b.getAttribute("data-pay") === "Pix";
+            if (retirada) {
+              b.style.display = isPixBtn ? "" : "none";
+              b.classList.toggle("on", isPixBtn);
+            } else {
+              b.style.display = "";
+              b.classList.toggle("on", b.getAttribute("data-pay") === state.pay);
+            }
+          });
+        }
+        var retiradaNote = $("retiradaPixNote");
+        if (retiradaNote) retiradaNote.classList.toggle("show", retirada);
+        document.querySelectorAll("[data-pix-antecipado]").forEach(function (el) { el.hidden = !retirada; });
         updatePixVisibility();
         var wrap = $("payOnDeliveryWrap");
-        if (wrap) wrap.classList.toggle("show", isPayOnDelivery());
-        var showTroco = state.pay === "Dinheiro" || (isPayOnDelivery() && state.subPay === "Dinheiro");
+        if (wrap) wrap.classList.toggle("show", !retirada && isPayOnDelivery());
+        var showTroco = !retirada && (state.pay === "Dinheiro" || (isPayOnDelivery() && state.subPay === "Dinheiro"));
         $("trocoWrap").classList.toggle("show", showTroco);
       }
       $("payPills").addEventListener("click", function (ev) {
@@ -2488,6 +2536,7 @@
           var obsParts = [];
           if (pendingCode) obsParts.push("Código: " + pendingCode);
           if (appliedCoupon && t.discount > 0) obsParts.push("Cupom " + appliedCoupon.code + " (-" + appliedCoupon.percent + "%)");
+          if (state.mode === "retirada") obsParts.push("Retirada — pagamento antecipado via Pix");
           if (!isOpenNow()) obsParts.push("Encomenda agendada (fora do horário de atendimento)");
           var obsText = $("in-obs").value.trim();
           if (obsText) obsParts.push(obsText);
@@ -2546,6 +2595,7 @@
         }
         var payLine = getPayLine();
         lines.push("*Pagamento:* " + payLine);
+        if (state.mode === "retirada") lines.push("*Retirada com pagamento antecipado via Pix — pedido só confirmado após o pagamento.*");
         var obs = $("in-obs").value.trim();
         if (obs) { lines.push(""); lines.push("*Observações:* " + obs); }
 
