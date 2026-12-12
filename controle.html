@@ -384,6 +384,19 @@
   .antec-row .st{font-weight:600; font-size:.75rem; margin-top:1px}
   .antec-row .st.ok{color:var(--green)}
   .antec-row .st.off{color:var(--dim)}
+  .preco-edit{display:flex; align-items:flex-end; gap:10px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line)}
+  .preco-edit label{font-family:"Baloo 2", system-ui, sans-serif; font-weight:700; font-size:.82rem; display:block}
+  .preco-edit .preco-field{display:flex; align-items:center; gap:6px; margin-top:4px}
+  .preco-edit .preco-field span{font-weight:800; color:var(--marca); font-size:.95rem}
+  .preco-edit input{
+    width:110px;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:12px; padding:9px 12px;
+    font-size:1rem; font-family:inherit; outline:none;
+    box-shadow:var(--shadow-sm);
+  }
+  .preco-edit input:focus{border-color:var(--marca)}
+  .preco-edit .preco-hint{color:var(--dim); font-size:.75rem; font-weight:600; line-height:1.35; padding-bottom:10px}
   .foto-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px}
   .btn-foto{
     display:inline-flex; align-items:center; gap:6px;
@@ -560,37 +573,60 @@
     antecipado_rissole_carne: false,
     antecipado_enroladinho_salsicha: false,
     antecipado_bolinha_mista: false,
+    antecipado_refri_cola: false,
+    antecipado_refri_guarana: false,
+    antecipado_refri_laranja: false,
     clube_ativo: true,
     tempo_ativo: true,
     tempo_min: 40,
     tempo_max: 60,
     avaliacao_ativo: true,
     fotos_ativo: true,
-    item_kit_festa: true,
+    item_kit_festa: false,
     item_kit_festa_sem_refri: true,
     item_promocao: true,
     item_coxinha_frango: true,
     item_rissole_carne: true,
     item_enroladinho_salsicha: true,
     item_bolinha_mista: true,
+    item_refri_cola: true,
+    item_refri_guarana: true,
+    item_refri_laranja: true,
     foto_kit_festa: "",
     foto_kit_festa_sem_refri: "",
     foto_promocao: "",
     foto_coxinha_frango: "",
     foto_rissole_carne: "",
     foto_enroladinho_salsicha: "",
-    foto_bolinha_mista: ""
+    foto_bolinha_mista: "",
+    foto_refri_cola: "",
+    foto_refri_guarana: "",
+    foto_refri_laranja: "",
+    preco_kit_festa: 40,
+    preco_kit_festa_sem_refri: 40,
+    preco_promocao: 30,
+    preco_coxinha_frango: 5,
+    preco_rissole_carne: 5,
+    preco_enroladinho_salsicha: 5,
+    preco_bolinha_mista: 5,
+    preco_refri_cola: 8,
+    preco_refri_guarana: 8,
+    preco_refri_laranja: 8
   };
-  var CFG_BOOL_KEYS = ["horario_ativo","cupom_ativo","retirada_antecipado","antecipado_kit_festa","antecipado_kit_festa_sem_refri","antecipado_promocao","antecipado_coxinha_frango","antecipado_rissole_carne","antecipado_enroladinho_salsicha","antecipado_bolinha_mista","clube_ativo","tempo_ativo","avaliacao_ativo","fotos_ativo",
-    "item_kit_festa","item_kit_festa_sem_refri","item_promocao","item_coxinha_frango","item_rissole_carne","item_enroladinho_salsicha","item_bolinha_mista"];
+  var CFG_BOOL_KEYS = ["horario_ativo","cupom_ativo","retirada_antecipado","antecipado_kit_festa","antecipado_kit_festa_sem_refri","antecipado_promocao","antecipado_coxinha_frango","antecipado_rissole_carne","antecipado_enroladinho_salsicha","antecipado_bolinha_mista","antecipado_refri_cola","antecipado_refri_guarana","antecipado_refri_laranja","clube_ativo","tempo_ativo","avaliacao_ativo","fotos_ativo",
+    "item_kit_festa","item_kit_festa_sem_refri","item_promocao","item_coxinha_frango","item_rissole_carne","item_enroladinho_salsicha","item_bolinha_mista","item_refri_cola","item_refri_guarana","item_refri_laranja"];
+  var CFG_PRECO_KEYS = ["preco_kit_festa","preco_kit_festa_sem_refri","preco_promocao","preco_coxinha_frango","preco_rissole_carne","preco_enroladinho_salsicha","preco_bolinha_mista","preco_refri_cola","preco_refri_guarana","preco_refri_laranja"];
   var CFG_ITEMS = [
-    { key: "item_kit_festa", slug: "kit_festa", fotoKey: "foto_kit_festa", antecKey: "antecipado_kit_festa", label: "Kit Festa", desc: "Kit de mini salgados de festa. Com entrega e refrigerante inclusos.", preco: "R$ 40,00" },
-    { key: "item_kit_festa_sem_refri", slug: "kit_festa_sem_refri", fotoKey: "foto_kit_festa_sem_refri", fotoFallback: "foto_kit_festa", antecKey: "antecipado_kit_festa_sem_refri", label: "Kit Festa sem refrigerante", desc: "Kit de mini salgados · com entrega · sem refrigerante", preco: "R$ 40,00" },
-    { key: "item_promocao", slug: "promocao", fotoKey: "foto_promocao", antecKey: "antecipado_promocao", label: "Promoção", desc: "Kit de mini salgados de festa. Somente para retirada e sem refrigerante.", preco: "R$ 30,00" },
-    { key: "item_coxinha_frango", slug: "coxinha_frango", fotoKey: "foto_coxinha_frango", antecKey: "antecipado_coxinha_frango", label: "Coxinha de frango (200g)", desc: "Salgados grandes de 200g, um a um.", preco: "R$ 5,00 cada" },
-    { key: "item_rissole_carne", slug: "rissole_carne", fotoKey: "foto_rissole_carne", antecKey: "antecipado_rissole_carne", label: "Rissole de carne (200g)", desc: "Salgados grandes de 200g, um a um.", preco: "R$ 5,00 cada" },
-    { key: "item_enroladinho_salsicha", slug: "enroladinho_salsicha", fotoKey: "foto_enroladinho_salsicha", antecKey: "antecipado_enroladinho_salsicha", label: "Enroladinho de salsicha (200g)", desc: "Salgados grandes de 200g, um a um.", preco: "R$ 5,00 cada" },
-    { key: "item_bolinha_mista", slug: "bolinha_mista", fotoKey: "foto_bolinha_mista", antecKey: "antecipado_bolinha_mista", label: "Bolinha mista de queijo e presunto (200g)", desc: "Salgados grandes de 200g, um a um.", preco: "R$ 5,00 cada" }
+    { key: "item_kit_festa", slug: "kit_festa", fotoKey: "foto_kit_festa", antecKey: "antecipado_kit_festa", precoKey: "preco_kit_festa", precoPadrao: 40, label: "Kit Festa", desc: "Kit de mini salgados de festa. Com entrega e refrigerante inclusos." },
+    { key: "item_kit_festa_sem_refri", slug: "kit_festa_sem_refri", fotoKey: "foto_kit_festa_sem_refri", fotoFallback: "foto_kit_festa", antecKey: "antecipado_kit_festa_sem_refri", precoKey: "preco_kit_festa_sem_refri", precoPadrao: 40, label: "Kit Festa sem refrigerante", desc: "Kit de mini salgados · com entrega · sem refrigerante" },
+    { key: "item_promocao", slug: "promocao", fotoKey: "foto_promocao", antecKey: "antecipado_promocao", precoKey: "preco_promocao", precoPadrao: 30, label: "Promoção", desc: "Kit de mini salgados de festa. Somente para retirada e sem refrigerante." },
+    { key: "item_coxinha_frango", slug: "coxinha_frango", fotoKey: "foto_coxinha_frango", antecKey: "antecipado_coxinha_frango", precoKey: "preco_coxinha_frango", precoPadrao: 5, precoSuffix: " cada", label: "Coxinha de frango (200g)", desc: "Salgados grandes de 200g, um a um." },
+    { key: "item_rissole_carne", slug: "rissole_carne", fotoKey: "foto_rissole_carne", antecKey: "antecipado_rissole_carne", precoKey: "preco_rissole_carne", precoPadrao: 5, precoSuffix: " cada", label: "Rissole de carne (200g)", desc: "Salgados grandes de 200g, um a um." },
+    { key: "item_enroladinho_salsicha", slug: "enroladinho_salsicha", fotoKey: "foto_enroladinho_salsicha", antecKey: "antecipado_enroladinho_salsicha", precoKey: "preco_enroladinho_salsicha", precoPadrao: 5, precoSuffix: " cada", label: "Enroladinho de salsicha (200g)", desc: "Salgados grandes de 200g, um a um." },
+    { key: "item_bolinha_mista", slug: "bolinha_mista", fotoKey: "foto_bolinha_mista", antecKey: "antecipado_bolinha_mista", precoKey: "preco_bolinha_mista", precoPadrao: 5, precoSuffix: " cada", label: "Bolinha mista de queijo e presunto (200g)", desc: "Salgados grandes de 200g, um a um." },
+    { key: "item_refri_cola", slug: "refri_cola", fotoKey: "foto_refri_cola", antecKey: "antecipado_refri_cola", precoKey: "preco_refri_cola", precoPadrao: 8, label: "Refrigerante de cola", desc: "Garrafa de refrigerante sabor cola, gelada." },
+    { key: "item_refri_guarana", slug: "refri_guarana", fotoKey: "foto_refri_guarana", antecKey: "antecipado_refri_guarana", precoKey: "preco_refri_guarana", precoPadrao: 8, label: "Refrigerante de guaraná", desc: "Garrafa de refrigerante sabor guaraná, gelada." },
+    { key: "item_refri_laranja", slug: "refri_laranja", fotoKey: "foto_refri_laranja", antecKey: "antecipado_refri_laranja", precoKey: "preco_refri_laranja", precoPadrao: 8, label: "Refrigerante de laranja", desc: "Garrafa de refrigerante sabor laranja, gelada." }
   ];
   var fotoPreview = {}; // slug -> dataURL local (prévia imediata após envio)
   var fotoTargetSlug = null;
@@ -1006,6 +1042,12 @@
     ["cupom_percentual","tempo_min","tempo_max"].forEach(function(k){
       if(k in map){ var n = parseInt(map[k], 10); if(!isNaN(n)) out[k] = n; }
     });
+    CFG_PRECO_KEYS.forEach(function(k){
+      if(k in map){
+        var n = parseFloat(String(map[k]).replace(/\s/g, "").replace(",", "."));
+        if(!isNaN(n) && n >= 0) out[k] = Math.round(n * 100) / 100;
+      }
+    });
     CFG_ITEMS.forEach(function(it){ if(it.fotoKey in map && map[it.fotoKey]) out[it.fotoKey] = map[it.fotoKey]; });
     return out;
   }
@@ -1047,7 +1089,28 @@
   function wireValue(key, value){
     if(typeof value === "boolean") return value ? "sim" : "nao";
     if(key === "cupom_codigo") return String(value).toUpperCase();
+    if(key.indexOf("preco_") === 0) return Number(value).toFixed(2);
     return String(value);
+  }
+
+  /* ---------- preços editáveis dos produtos ---------- */
+  function getPreco(it){
+    var v = cfg[it.precoKey];
+    return (typeof v === "number" && !isNaN(v) && v >= 0) ? v : it.precoPadrao;
+  }
+  function precoTexto(it){
+    return money(getPreco(it)) + (it.precoSuffix || "");
+  }
+  function precoInputValor(it){
+    return getPreco(it).toFixed(2).replace(".", ",");
+  }
+  function parsePrecoInput(raw){
+    var s = String(raw == null ? "" : raw).replace(/[^\d.,]/g, "").trim();
+    if(!s) return NaN;
+    if(s.indexOf(",") > -1) s = s.replace(/\./g, "").replace(",", ".");
+    var n = parseFloat(s);
+    if(isNaN(n) || n < 0) return NaN;
+    return Math.round(n * 100) / 100;
   }
 
   function sendConfig(key, wire){
@@ -1264,17 +1327,20 @@
       + '<label>Máximo (min)<input type="number" inputmode="numeric" min="0" data-cfg-input="tempo_max" data-dep="tempo_ativo" value="' + esc(cfg.tempo_max) + '" /></label>'
       + '</div></div>';
 
-    html += '<div class="card cfg-card">' + cfgHead("package", "Produtos / estoque", "Desative um produto quando o estoque acabar: ele aparece como esgotado na página do cliente e ninguém consegue pedir. Reative quando voltar a ter. Toque em “Alterar foto” para trocar a foto do produto no cardápio.")
+    html += '<div class="card cfg-card">' + cfgHead("package", "Produtos / estoque", "Desative um produto quando o estoque acabar: ele aparece como esgotado na página do cliente e ninguém consegue pedir. Reative quando voltar a ter. Toque em “Alterar foto” para trocar a foto do produto no cardápio e edite o preço de qualquer item no campo “Preço” dele.")
       + '<ul class="prod-list">';
     CFG_ITEMS.forEach(function(it){
       html += '<li class="item-row"><div class="item-main">' + fotoThumbHTML(it) + '<div class="grow"><div class="nm">' + esc(it.label) + '</div>'
         + (it.desc ? '<div class="desc2">' + esc(it.desc) + '</div>' : '')
-        + (it.preco ? '<div class="preco">' + esc(it.preco) + '</div>' : '')
+        + '<div class="preco" data-preco-label="' + it.precoKey + '">' + esc(precoTexto(it)) + '</div>'
         + '<div class="st ' + (cfg[it.key] ? "ok" : "off") + '" data-item-status="' + it.key + '">' + (cfg[it.key] ? "Disponível para pedidos" : "Esgotado") + '</div></div>'
         + switchHTML(it.key, "Ativar ou desativar " + it.label)
         + '</div>'
         + '<div class="foto-actions"><button type="button" class="btn-foto" data-foto-btn="' + it.slug + '">' + icon("camera", 16) + (getFotoSrc(it) ? "Alterar foto" : "Adicionar foto") + '</button>'
         + '<span class="foto-status" data-foto-status-for="' + it.slug + '"></span></div>'
+        + '<div class="preco-edit"><div><label for="preco-' + it.slug + '">Preço</label>'
+        + '<div class="preco-field"><span>R$</span><input type="text" id="preco-' + it.slug + '" inputmode="decimal" data-preco-input="' + it.precoKey + '" value="' + esc(precoInputValor(it)) + '" autocomplete="off" aria-label="Preço de ' + esc(it.label) + ' em reais" /></div></div>'
+        + '<span class="preco-hint">Altere e saia do campo para salvar — o novo preço vale na página do cliente em até 1 minuto.</span></div>'
         + '<div class="antec-row"><div class="grow"><div class="antec-label">' + icon("wallet", 14) + 'Pagamento antecipado</div>'
         + '<div class="st ' + (cfg[it.antecKey] ? "ok" : "off") + '" data-antec-status="' + it.antecKey + '">' + (cfg[it.antecKey] ? "Ligado — pedido com este item só confirma com Pix antecipado" : "Desligado") + '</div></div>'
         + switchHTML(it.antecKey, "Pagamento antecipado de " + it.label)
@@ -1339,6 +1405,12 @@
       asts[q].textContent = aonn ? "Ligado — pedido com este item só confirma com Pix antecipado" : "Desligado";
       asts[q].className = "st " + (aonn ? "ok" : "off");
     }
+    CFG_ITEMS.forEach(function(it){
+      var lbl = body.querySelector('[data-preco-label="' + it.precoKey + '"]');
+      if(lbl) lbl.textContent = precoTexto(it);
+      var pin = body.querySelector('[data-preco-input="' + it.precoKey + '"]');
+      if(pin && document.activeElement !== pin) pin.value = precoInputValor(it);
+    });
     var inps = body.querySelectorAll("[data-cfg-input]");
     for(var n = 0; n < inps.length; n++){
       var dep = inps[n].getAttribute("data-dep");
@@ -1661,6 +1733,24 @@
   });
 
   $("configView").addEventListener("change", function(e){
+    var pin = e.target.closest("[data-preco-input]");
+    if(pin){
+      var pkey = pin.getAttribute("data-preco-input");
+      var pit = null;
+      CFG_ITEMS.forEach(function(x){ if(x.precoKey === pkey) pit = x; });
+      var pv = parsePrecoInput(pin.value);
+      if(isNaN(pv)){
+        if(pit) pin.value = precoInputValor(pit);
+        showToast("Preço inválido — mantive o anterior.");
+        return;
+      }
+      pin.value = pv.toFixed(2).replace(".", ",");
+      if(pit && pv !== getPreco(pit)){
+        setConfig(pkey, pv);
+        syncConfigUI();
+      }
+      return;
+    }
     var inp = e.target.closest("[data-cfg-input]");
     if(!inp) return;
     var key = inp.getAttribute("data-cfg-input");
