@@ -533,6 +533,7 @@
     cupom_ativo: true,
     cupom_codigo: "BEMVINDO10",
     cupom_percentual: 10,
+    retirada_antecipado: true,
     clube_ativo: true,
     tempo_ativo: true,
     tempo_min: 40,
@@ -554,7 +555,7 @@
     foto_enroladinho_salsicha: "",
     foto_bolinha_mista: ""
   };
-  var CFG_BOOL_KEYS = ["horario_ativo","cupom_ativo","clube_ativo","tempo_ativo","avaliacao_ativo","fotos_ativo",
+  var CFG_BOOL_KEYS = ["horario_ativo","cupom_ativo","retirada_antecipado","clube_ativo","tempo_ativo","avaliacao_ativo","fotos_ativo",
     "item_kit_festa","item_kit_festa_sem_refri","item_promocao","item_coxinha_frango","item_rissole_carne","item_enroladinho_salsicha","item_bolinha_mista"];
   var CFG_ITEMS = [
     { key: "item_kit_festa", slug: "kit_festa", fotoKey: "foto_kit_festa", label: "Kit Festa", desc: "Kit de mini salgados de festa. Com entrega e refrigerante inclusos.", preco: "R$ 40,00" },
@@ -1181,6 +1182,7 @@
     star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
     gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
     image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+    wallet: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
     settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>'
   };
   function icon(name, size){
@@ -1244,6 +1246,7 @@
     });
     html += '</ul></div>';
 
+    html += toggleCardHTML("wallet", "Pagamento antecipado na retirada", "Pedidos pra retirada (inclui a Promoção) só confirmam com Pix antecipado, pra evitar desistência.", "retirada_antecipado");
     html += toggleCardHTML("gift", "Clube do Bem", "Promoção de fidelidade: a cada compra pelo site, o cliente ganha 1 selinho. Juntando 10 selinhos (10 compras), ele ganha 50 salgados grátis. Desligue para esconder o Clube do Bem da página do cliente.", "clube_ativo");
     html += toggleCardHTML("star", "Avaliação pós-entrega", "Depois que o pedido é entregue, a página do cliente pede uma avaliação com estrelinhas.", "avaliacao_ativo");
     html += toggleCardHTML("image", "Fotos nos itens do cardápio", "Mostra a foto de cada item no cardápio da página do cliente, como nos aplicativos de comida.", "fotos_ativo");
