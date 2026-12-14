@@ -799,6 +799,30 @@
       }
       .pcard .stepper button.plus:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--red-deep); }
     </style>
+<style>
+  /* ===== Estabilidade do cardápio: nenhum elemento muda de tamanho/posição ao interagir ===== */
+  .menu-grid { align-items: stretch; }
+  .pcard { height: 100%; }
+  /* Título e selos empilhados, com alturas reservadas */
+  .pcard .item-top { flex-direction: column; align-items: flex-start; justify-content: flex-start; flex-wrap: nowrap; gap: 4px; }
+  .pcard-body h3 { line-height: 1.2; min-height: 2.4em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pcard .item-badges { justify-content: flex-start; align-content: flex-start; flex-wrap: wrap; min-height: 25px; }
+  .menu-cat[data-cat="kits"] .pcard .item-badges { min-height: 57px; }
+  /* Descrição com número de linhas fixo por seção */
+  .pcard-body p { line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.7em; }
+  .menu-cat[data-cat="kits"] .pcard-body p { -webkit-line-clamp: 4; }
+  @media (max-width: 759px) { .menu-cat[data-cat="kits"] .pcard-body p { min-height: 5.4em; } }
+  /* Rodapé em coluna: preço (altura fixa) + stepper em caixa de largura fixa */
+  .pcard-foot { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 6px; }
+  .pcard-foot .price { white-space: nowrap; line-height: 1.15; }
+  .pcard-foot .price small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; line-height: 1.25; min-height: 2.5em; }
+  .pcard .stepper { width: 128px; flex: 0 0 auto; margin-left: auto; justify-content: flex-end; }
+  .pcard .stepper .qty { width: 34px; min-width: 34px; }
+  /* Linha de subtotal com altura fixa, vazia ou preenchida */
+  .pcard .line-total, .pcard .flavor-sub { height: 1.5em; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; }
+  /* Chips de categoria com rótulo de altura fixa */
+  .cat-chip span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.15; min-height: 2.3em; }
+</style>
   </head>
   <body>
     <div class="sticky-bar">
@@ -2775,6 +2799,24 @@
       $("sendBtn").addEventListener("click", function () {
         var t = totals();
         if (t.items === 0) { showError("Escolha pelo menos um item do cardápio para montar seu pedido.", "cardapio"); return; }
+
+        /* Pedido mínimo: com qualquer kit (âncora) no carrinho, fecha sem mínimo.
+           Sem kit, é preciso ao menos 3 itens avulsos — e refrigerante sozinho nunca fecha. */
+        var ancoras = (qty.promocao || 0) + (qty.kit || 0) + (qty.kit_sem_refri || 0);
+        if (ancoras === 0) {
+          var salgadosAvulsos = (qty.coxinha || 0) + (qty.risole || 0) + (qty.enroladinho || 0) + (qty.bolinha || 0);
+          var refrisQtd = (qty.refri_cola || 0) + (qty.refri_guarana || 0) + (qty.refri_laranja || 0);
+          if (salgadosAvulsos === 0 && refrisQtd > 0) {
+            showError("Refrigerante sozinho não fecha pedido 🥤 Adicione um salgado ou um kit pra acompanhar — aí a gente fecha seu pedido numa boa 😉", "cardapio");
+            return;
+          }
+          var totalAvulsos = salgadosAvulsos + refrisQtd;
+          if (totalAvulsos < 3) {
+            var faltam = 3 - totalAvulsos;
+            showError("Pedido mínimo sem kit: é preciso pedir pelo menos 3 itens avulsos pra valer a entrega. " + (faltam === 1 ? "Falta 1 item" : "Faltam " + faltam + " itens") + " — adicione mais salgados ou refrigerante 😉", "cardapio");
+            return;
+          }
+        }
 
         var p = readForm();
         var ok = true;
