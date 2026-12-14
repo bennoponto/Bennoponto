@@ -2072,32 +2072,37 @@
         REFRIS.forEach(function (r) { allIds.push(r.id); });
         allIds.forEach(function (id) {
           var off = !itemActive(id);
-          if (off) qty[id] = 0; /* esgotado não entra no pedido */
+          if (off) qty[id] = 0; /* desativado não entra no pedido */
           renderItem(id);
+          /* Item desativado SOME do cardápio (pedido do Alexandre):
+             o card do item do menu (item-<id>) ou a linha do sabor /
+             refrigerante (frow-<id>) fica oculto com display:none —
+             sem classe sold-out e sem selo "Esgotado no momento".
+             Ao reativar, o display volta ao padrão e o item reaparece. */
           var so = $("so-" + id);
-          if (so) so.hidden = !off;
+          if (so) so.hidden = true;
           var card = $("item-" + id);
-          if (card) card.classList.toggle("sold-out", off);
+          if (card) { card.classList.remove("sold-out"); card.style.display = off ? "none" : ""; }
           var row = $("frow-" + id);
-          if (row) row.classList.toggle("sold-out", off);
+          if (row) { row.classList.remove("sold-out"); row.style.display = off ? "none" : ""; }
           document.querySelectorAll('button[data-id="' + id + '"]').forEach(function (b) {
             if (off) b.disabled = true;
             else if (b.getAttribute("data-act") === "minus") b.disabled = qty[id] === 0;
             else b.disabled = false;
           });
         });
-        /* Card dos grandes: esgotado só quando todos os sabores estão fora */
+        /* Card dos grandes: some inteiro quando todos os sabores estão fora */
         var anyFlavorOn = FLAVORS.some(function (f) { return itemActive(f.id); });
         var grandes = $("item-grandes");
-        if (grandes) grandes.classList.toggle("sold-out", !anyFlavorOn);
+        if (grandes) { grandes.classList.remove("sold-out"); grandes.style.display = anyFlavorOn ? "" : "none"; }
         var soG = $("so-grandes");
-        if (soG) soG.hidden = anyFlavorOn;
-        /* Card dos refrigerantes: esgotado só quando os 3 sabores estão fora */
+        if (soG) soG.hidden = true;
+        /* Card dos refrigerantes: some inteiro quando os 3 sabores estão fora */
         var anyRefriOn = REFRIS.some(function (r) { return itemActive(r.id); });
         var refriCard2 = $("item-refrigerantes");
-        if (refriCard2) refriCard2.classList.toggle("sold-out", !anyRefriOn);
+        if (refriCard2) { refriCard2.classList.remove("sold-out"); refriCard2.style.display = anyRefriOn ? "" : "none"; }
         var soR = $("so-refrigerantes");
-        if (soR) soR.hidden = anyRefriOn;
+        if (soR) soR.hidden = true;
         renderBar();
         refreshMode();
       }
