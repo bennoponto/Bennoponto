@@ -8,182 +8,184 @@
 <title>Controle de pedidos — Ben no Ponto (sócio)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --marca:#e4002b;
-    --marca-dark:#b30022;
+    --marca:#e30613;
+    --marca-dark:#b00410;
+    --marca-deep:#8f030d;
     --ouro:#ffc400;
+    --ouro-soft:#ffdf6b;
     --bg:#fff8ec;
     --surface:#ffffff;
-    --alt:#fff3d9;
-    --ink:#2b1210;
-    --dim:#7a5c50;
-    --line:#f0ddc4;
-    --green:#1c6e2a;
-    --shadow-sm:0 1px 2px rgba(43,18,16,.05), 0 1px 3px rgba(43,18,16,.06);
+    --alt:#fdeed3;
+    --field:#fffdf8;
+    --ink:#2b1408;
+    --dim:#6f5138;
+    --line:#ecd9ba;
+    --green:#128c42;
+    --shadow:0 10px 30px rgba(143,3,13,.10);
+    --shadow-sm:0 2px 8px rgba(143,3,13,.06);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;
-    font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family:"Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size:16px; line-height:1.5;
     background:var(--bg);
     color:var(--ink);
     padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
   }
   button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
-  button{font-family:"Baloo 2", system-ui, sans-serif; cursor:pointer}
+  button{font-family:"Baloo 2", "Nunito", system-ui, sans-serif; cursor:pointer}
   img{display:block; max-width:100%}
   svg{flex:none}
   .hidden{display:none !important}
-  .fd{font-family:"Baloo 2", system-ui, sans-serif}
+  .fd{font-family:"Baloo 2", "Nunito", system-ui, sans-serif}
 
   /* ---------- Tela de senha ---------- */
   .lock-wrap{min-height:100dvh; display:flex; flex-direction:column; background:var(--bg)}
-  .lock-hero{background:var(--marca); padding:28px 20px 24px; text-align:center}
-  .lock-hero img{height:72px; width:auto; margin:0 auto; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.25)}
-  .lock-hero p{color:rgba(255,255,255,.9); margin:12px 0 0; font-weight:600; font-size:.95rem}
+  .lock-hero{background:var(--marca); border-bottom:5px solid var(--ouro); padding:30px 20px 26px; text-align:center}
+  .lock-hero img{height:76px; width:auto; margin:0 auto; border-radius:16px; box-shadow:0 4px 14px rgba(0,0,0,.28)}
+  .lock-hero p{color:#ffe9e4; margin:12px 0 0; font-weight:700; font-size:.95rem}
   .lock-card{
     width:min(420px, calc(100% - 32px));
-    margin:22px auto 0;
+    margin:24px auto 0;
     background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:16px;
-    box-shadow:var(--shadow-sm);
-    padding:22px 20px 20px;
+    border:1.5px solid var(--line);
+    border-top:5px solid var(--ouro);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    padding:24px 22px 22px;
   }
-  .lock-card h1{font-family:"Baloo 2", system-ui, sans-serif; font-size:1.35rem; margin:0 0 4px; font-weight:800}
-  .lock-card .sub{color:var(--dim); margin:0 0 18px; font-size:.95rem; line-height:1.45}
-  .field label{font-family:"Baloo 2", system-ui, sans-serif; display:block; font-weight:700; font-size:.875rem; margin-bottom:4px}
+  .lock-card h1{font-family:"Baloo 2", "Nunito", system-ui, sans-serif; font-size:1.45rem; margin:0 0 4px; font-weight:800; line-height:1.15}
+  .lock-card .sub{color:var(--dim); margin:0 0 18px; font-size:.95rem; line-height:1.5; font-weight:600}
+  .field label{font-family:"Baloo 2", "Nunito", system-ui, sans-serif; display:block; font-weight:700; font-size:.9rem; margin-bottom:5px}
   .field input{
     width:100%;
-    border:1px solid var(--line);
-    background:var(--surface);
+    border:1.5px solid var(--line);
+    background:var(--field);
     color:var(--ink);
-    border-radius:12px;
+    border-radius:14px;
     padding:12px 14px;
     font-size:1.05rem;
-    font-family:inherit;
+    font-family:inherit; font-weight:600;
     outline:none;
-    box-shadow:var(--shadow-sm);
   }
-  .field input:focus{border-color:var(--marca)}
+  .field input:focus{border-color:var(--marca); box-shadow:0 0 0 3px rgba(255,196,0,.45)}
   .lock-error{
     display:none;
     margin-top:12px;
-    background:#ffe0e8;
-    color:var(--marca-dark);
-    border-radius:12px;
+    background:#fdecec;
+    color:#8f030d;
+    border:1.5px solid #f3b6b6;
+    border-radius:14px;
     padding:10px 12px;
-    font-weight:600; font-size:.9rem;
+    font-weight:700; font-size:.9rem;
   }
   .lock-error.show{display:block}
   .btn-enter{
     width:100%; margin-top:16px;
-    border:none; border-radius:12px;
+    border:none; border-radius:14px;
     background:var(--marca); color:#fff;
-    font-size:1.05rem; font-weight:800;
+    box-shadow:0 4px 0 var(--marca-deep);
+    font-size:1.08rem; font-weight:800;
     padding:13px 16px;
   }
-  .btn-enter:active{background:var(--marca-dark)}
-  .btn-enter:disabled{opacity:.6}
+  .btn-enter:active{background:var(--marca-dark); box-shadow:0 2px 0 var(--marca-deep)}
+  .btn-enter:disabled{opacity:.6; box-shadow:none}
   .lock-foot{
-    text-align:center; color:var(--dim); font-size:.85rem;
+    text-align:center; color:var(--dim); font-size:.85rem; font-weight:600;
     padding:26px 20px 20px; margin-top:auto;
   }
 
   /* ---------- Cabeçalho (faixa da marca + resumo) ---------- */
-  .topbar{background:var(--marca); color:#fff}
-  .topbar-in{max-width:768px; margin:0 auto; padding:20px 16px}
+  .topbar{background:var(--marca); color:#fff; border-bottom:5px solid var(--ouro)}
+  .topbar-in{max-width:768px; margin:0 auto; padding:20px 16px 22px}
   .brand-row{display:flex; align-items:center; gap:12px}
-  .brand-row img{height:56px; width:auto; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .brand-row img{height:56px; width:auto; border-radius:14px; box-shadow:0 3px 10px rgba(0,0,0,.28)}
   .brand-row .tt{min-width:0}
-  .brand-row .tt strong{font-family:"Baloo 2", system-ui, sans-serif; display:block; font-size:1.5rem; font-weight:800; line-height:1.15}
-  .brand-row .tt span{display:block; font-size:.875rem; color:rgba(255,255,255,.85)}
+  .brand-row .tt strong{font-family:"Baloo 2", "Nunito", system-ui, sans-serif; display:block; font-size:1.5rem; font-weight:800; line-height:1.15}
+  .brand-row .tt span{display:block; font-size:.875rem; font-weight:600; color:#ffe9e4}
   .btn-sair{
     margin-left:auto; flex:none;
-    background:rgba(255,255,255,.15); color:#fff;
-    border:none; border-radius:999px; padding:8px 16px;
+    background:rgba(255,255,255,.16); color:#fff;
+    border:1.5px solid rgba(255,255,255,.45); border-radius:999px; padding:8px 16px;
     font-weight:700; font-size:.95rem; min-height:2.5rem;
   }
   .btn-sair:active{background:rgba(255,255,255,.28)}
   .hdr-label{
-    font-family:"Baloo 2", system-ui, sans-serif;
-    margin:20px 0 0; font-size:.875rem; font-weight:700;
-    letter-spacing:.05em; text-transform:uppercase; color:var(--ouro);
+    font-family:"Baloo 2", "Nunito", system-ui, sans-serif;
+    margin:20px 0 8px; font-size:.85rem; font-weight:800;
+    letter-spacing:.06em; text-transform:uppercase; color:var(--ouro);
   }
-  .hdr-stats{margin-top:4px; display:grid; grid-template-columns:repeat(3, 1fr); gap:12px}
-  .hv{font-family:"Baloo 2", system-ui, sans-serif; font-size:1.5rem; font-weight:800; margin:0; line-height:1.15; white-space:nowrap}
-  @media (min-width:640px){ .hv{font-size:1.875rem} }
+  .hdr-stats{margin-top:4px; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px}
+  .hdr-stats > div{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); border-radius:16px; padding:10px 12px}
+  .hv{font-family:"Baloo 2", "Nunito", system-ui, sans-serif; font-size:1.45rem; font-weight:800; margin:0; line-height:1.15; white-space:nowrap}
+  @media (min-width:640px){ .hv{font-size:1.8rem} }
   .hv.gold{color:var(--ouro)}
-  .hl{margin:0; font-size:.75rem; color:rgba(255,255,255,.85)}
+  .hl{margin:0; font-size:.75rem; font-weight:700; color:#ffe9e4}
 
-  .wrap{max-width:768px; margin:0 auto; padding:16px 16px 48px}
+  .wrap{max-width:768px; margin:0 auto; padding:18px 16px 48px}
 
   /* ---------- Áreas do painel (Operação / Configurações) ---------- */
   .viewtabs{
-    display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;
-    background:var(--surface); border-radius:16px; padding:6px;
-    box-shadow:var(--shadow-sm);
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px;
+    background:var(--alt); border:1.5px solid var(--line); border-radius:999px; padding:5px;
   }
   .viewtab{
     border:none; background:transparent; color:var(--dim);
-    border-radius:12px; padding:8px 4px;
+    border-radius:999px; padding:8px 4px;
     font-weight:700; font-size:.92rem; min-height:2.75rem;
     display:inline-flex; align-items:center; justify-content:center; gap:6px;
   }
-  .viewtab.active{background:var(--marca); color:#fff}
+  .viewtab.active{background:var(--marca); color:#fff; box-shadow:0 3px 0 var(--marca-deep)}
   .vbadge{
     display:inline-flex; align-items:center; justify-content:center;
     min-width:22px; height:22px; border-radius:999px; padding:0 6px;
-    background:var(--ouro); color:#7a5200;
+    background:var(--ouro); color:#5c1a00;
     font-size:.78rem; font-weight:800; line-height:1;
   }
   .viewtab.active .vbadge{background:#fff; color:var(--marca)}
 
   /* ---------- Cotações ---------- */
-  .cot-summary{
-    margin:0 0 12px; color:var(--dim); font-size:.9rem; line-height:1.45;
-  }
+  .cot-summary{margin:0 0 12px; color:var(--dim); font-size:.9rem; line-height:1.5; font-weight:600}
   .cot-summary b{color:var(--ink)}
   .proposta{
-    margin-top:10px; background:var(--alt); border-radius:12px;
+    margin-top:10px; background:var(--alt); border-radius:14px;
     padding:10px 12px; font-size:.95rem; line-height:1.5;
     white-space:pre-wrap; word-break:break-word;
   }
   .proposta .plabel{
-    display:block; font-family:"Baloo 2", system-ui, sans-serif;
+    display:block; font-family:"Baloo 2", "Nunito", system-ui, sans-serif;
     font-weight:700; font-size:.8rem; color:var(--dim); margin-bottom:2px;
   }
-  .pill.st-nova{background:#fff0c2; color:#7a5200; border-color:#e8c95a}
+  .pill.st-nova{background:#fff4d6; color:#6b4a00; border-color:#e8c95a}
   .pill.st-em_negociacao{background:#dceeff; color:#0f4c9c; border-color:#9cc4ee}
-  .pill.st-fechada{background:#dcf5df; color:#1c6e2a; border-color:#9bd8a5}
+  .pill.st-fechada{background:#e7f7ec; color:#0d5c2c; border-color:#9bd8a5}
   .pill.st-recusada{background:#ececec; color:#5f5f5f; border-color:#cfcfcf}
   .card.is-recusada{opacity:.7}
 
-  .toolbar{
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    margin:20px 0 10px;
-  }
-  .updated{color:var(--dim); font-size:.82rem}
+  .toolbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:20px 0 10px}
+  .updated{color:var(--dim); font-size:.82rem; font-weight:600}
   .updated b{color:var(--ink)}
   .btn-refresh{
     flex:none;
     display:inline-flex; align-items:center; gap:6px;
     background:var(--surface); color:var(--marca);
-    border:1px solid var(--line); border-radius:999px;
+    border:1.5px solid var(--marca); border-radius:999px;
     padding:6px 14px; font-weight:700; font-size:.9rem; min-height:2.5rem;
     box-shadow:var(--shadow-sm);
   }
   .btn-refresh:disabled{opacity:.55}
 
   .banner{
-    border-radius:12px; padding:12px 16px; font-weight:600; font-size:.875rem;
-    margin-bottom:12px; line-height:1.45; border:1px solid;
+    border-radius:14px; padding:12px 16px; font-weight:700; font-size:.875rem;
+    margin-bottom:12px; line-height:1.5; border:1.5px solid;
   }
-  .banner.ok{background:#dcf5df; color:var(--green); border-color:#9bd8a5}
-  .banner.err{background:#ffe0e8; color:var(--marca-dark); border-color:#f2a5b8}
+  .banner.ok{background:#e7f7ec; color:#0d5c2c; border-color:#9bd8a5}
+  .banner.err{background:#fdecec; color:#8f030d; border-color:#f3b6b6}
 
   /* ---------- Abas de etapas ---------- */
   .tabs{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px}
@@ -191,10 +193,10 @@
   .tab{
     display:flex; align-items:center; justify-content:space-between; gap:8px;
     min-height:3rem;
-    border:1px solid var(--line);
+    border:1.5px solid var(--line);
     background:var(--surface);
     color:var(--dim);
-    border-radius:16px;
+    border-radius:999px;
     padding:8px 14px;
     text-align:left;
     font-weight:700; font-size:.875rem; line-height:1.2;
@@ -206,100 +208,102 @@
     background:var(--alt); color:var(--ink);
     font-size:.875rem; font-weight:800; padding:0 6px;
   }
-  .tab.active{background:var(--marca); border-color:var(--marca); color:#fff}
-  .tab.active .n{background:#fff; color:var(--marca)}
+  .tab.active{background:var(--marca); border-color:var(--marca); color:#fff; box-shadow:0 3px 0 var(--marca-deep)}
+  .tab.active .n{background:var(--ouro); color:#5c1a00}
 
   /* ---------- Cartões de pedido ---------- */
-  .cards{display:flex; flex-direction:column; gap:12px}
+  .cards{display:flex; flex-direction:column; gap:14px}
   .card{
     background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:16px;
+    border:1.5px solid var(--line);
+    border-radius:20px;
     box-shadow:var(--shadow-sm);
-    padding:16px;
+    padding:18px;
   }
   .card.is-cancelled{opacity:.7}
-  .card.is-pix-locked{border-color:#e8c95a; box-shadow:0 0 0 2px #fff0c2, var(--shadow-sm)}
+  .card.is-pix-locked{border-color:#e8c95a; box-shadow:0 0 0 3px #fff4d6, var(--shadow-sm)}
   .pix-seal{
     margin-top:10px;
-    background:#fff0c2; color:#7a5200;
-    border:1px solid #e8c95a; border-radius:12px;
+    background:#fff4d6; color:#6b4a00;
+    border:1.5px solid #e8c95a; border-radius:14px;
     padding:10px 12px;
-    font-family:"Baloo 2", system-ui, sans-serif;
+    font-family:"Baloo 2", "Nunito", system-ui, sans-serif;
     font-weight:800; font-size:.95rem; line-height:1.35;
   }
-  .pix-hint{
-    margin-top:8px; font-size:.82rem; font-weight:600; color:#7a5200; line-height:1.4;
-  }
-  .btn-next:disabled{background:#d9c7ae; color:#7a5c50; cursor:not-allowed}
+  .pix-hint{margin-top:8px; font-size:.82rem; font-weight:600; color:#6b4a00; line-height:1.45}
+  .btn-next:disabled{background:#d9c7ae; color:#7a5c50; cursor:not-allowed; box-shadow:none}
   .card-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
   .card-main{min-width:0}
   .card-name{
-    font-family:"Baloo 2", system-ui, sans-serif;
-    font-size:1.125rem; font-weight:700; line-height:1.3; margin:0;
+    font-family:"Baloo 2", "Nunito", system-ui, sans-serif;
+    font-size:1.15rem; font-weight:700; line-height:1.25; margin:0;
   }
   .is-cancelled .card-name{text-decoration:line-through}
-  .code-row{margin:2px 0 0}
+  .code-row{margin:4px 0 0}
   .code-pill{
     display:inline-block;
-    background:var(--alt); color:#7a5200;
-    border-radius:999px; padding:2px 8px;
-    font-family:"Baloo 2", system-ui, sans-serif;
+    background:var(--alt); color:#6b4a00;
+    border-radius:999px; padding:2px 9px;
+    font-family:"Baloo 2", "Nunito", system-ui, sans-serif;
     font-size:.75rem; font-weight:800; letter-spacing:.02em;
   }
-  .phone-row{margin:2px 0 0; display:flex; align-items:center; gap:6px; font-size:.875rem; color:var(--dim)}
+  .phone-row{margin:3px 0 0; display:flex; align-items:center; gap:6px; font-size:.875rem; font-weight:600; color:var(--dim)}
   .price{
-    font-family:"Baloo 2", system-ui, sans-serif;
-    font-size:1.125rem; font-weight:800; color:var(--marca);
+    font-family:"Baloo 2", "Nunito", system-ui, sans-serif;
+    font-size:1.2rem; font-weight:800; color:var(--marca);
     margin:0; white-space:nowrap;
   }
-  .itens{margin-top:8px; font-size:15px; line-height:1.45; white-space:pre-wrap; word-break:break-word}
-  .meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:4px 16px; font-size:.875rem; color:var(--dim)}
+  .itens{margin-top:8px; font-size:15px; line-height:1.5; white-space:pre-wrap; word-break:break-word}
+  .meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:4px 16px; font-size:.875rem; font-weight:600; color:var(--dim)}
   .meta span{display:inline-flex; align-items:center; gap:4px}
-  .actions{display:flex; gap:8px; margin-top:12px}
+  .actions{display:flex; gap:8px; margin-top:14px}
   .btn{
-    border:none; border-radius:12px;
+    border:none; border-radius:14px;
     font-weight:700; font-size:1rem;
     padding:10px 14px; min-height:2.75rem;
     display:inline-flex; align-items:center; justify-content:center; gap:6px;
     text-decoration:none;
   }
-  .btn-next{background:var(--marca); color:#fff; flex:1}
+  .btn-next{background:var(--marca); color:#fff; flex:1; box-shadow:0 3px 0 var(--marca-deep)}
   .btn-next:active{background:var(--marca-dark)}
-  .btn-cancel{background:var(--surface); color:var(--marca); border:1px solid var(--line); flex:none}
-  .btn-back{background:var(--surface); color:var(--ink); border:1px solid var(--line); flex:1}
+  .btn-cancel{background:var(--surface); color:var(--marca); border:1.5px solid var(--line); flex:none}
+  .btn-back{background:var(--surface); color:var(--ink); border:1.5px solid var(--line); flex:1}
   .btn:disabled{opacity:.55}
   .card-foot{margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:8px}
   .pill{
     display:inline-flex; align-items:center; gap:6px;
     min-height:2.5rem;
-    border-radius:999px; border:1px solid;
+    border-radius:999px; border:1.5px solid;
     padding:6px 14px;
-    font-family:"Baloo 2", system-ui, sans-serif;
+    font-family:"Baloo 2", "Nunito", system-ui, sans-serif;
     font-size:.875rem; font-weight:700;
   }
-  .pill.st-pendente{background:#fff0c2; color:#7a5200; border-color:#e8c95a}
+  .pill.st-pendente{background:#fff4d6; color:#6b4a00; border-color:#e8c95a}
   .pill.st-confirmado{background:#dceeff; color:#0f4c9c; border-color:#9cc4ee}
-  .pill.st-em_producao{background:#ffe0e8; color:#b30022; border-color:#f2a5b8}
+  .pill.st-em_producao{background:#fdecec; color:#8f030d; border-color:#f3b6b6}
   .pill.st-saiu_para_entrega{background:#e6e0ff; color:#4c1d95; border-color:#c4b5fd}
-  .pill.st-entregue{background:#dcf5df; color:#1c6e2a; border-color:#9bd8a5}
+  .pill.st-entregue{background:#e7f7ec; color:#0d5c2c; border-color:#9bd8a5}
   .pill.st-cancelado{background:#ececec; color:#5f5f5f; border-color:#cfcfcf}
-  .pill.pago{background:#dcf5df; color:#1c6e2a; border-color:#9bd8a5}
-  .pill.naopago{background:#fff0c2; color:#7a5200; border-color:#e8c95a}
+  .pill.pago{background:#e7f7ec; color:#0d5c2c; border-color:#9bd8a5}
+  .pill.naopago{background:#fff4d6; color:#6b4a00; border-color:#e8c95a}
   .spacer{flex:1}
   .btn-wa-round{
     display:inline-flex; align-items:center; justify-content:center;
-    width:40px; height:40px; min-height:40px; border-radius:50%;
-    background:#25d366; color:#fff; text-decoration:none;
+    width:42px; height:42px; min-height:42px; border-radius:50%;
+    background:#1fae54; color:#fff; text-decoration:none;
+    box-shadow:0 3px 0 #128c42;
   }
 
-  .empty{text-align:center; padding:40px 16px; color:var(--dim)}
+  .empty{
+    text-align:center; padding:40px 16px; color:var(--dim); font-weight:600;
+    background:var(--surface); border:1.5px dashed var(--line); border-radius:20px;
+  }
   .empty strong{
     display:block; color:var(--ink);
-    font-family:"Baloo 2", system-ui, sans-serif;
+    font-family:"Baloo 2", "Nunito", system-ui, sans-serif;
     font-size:1.05rem; font-weight:700; margin-bottom:4px;
   }
-  .loading{text-align:center; padding:34px 10px; color:var(--dim); font-weight:600}
+  .loading{text-align:center; padding:34px 10px; color:var(--dim); font-weight:700}
   .spin{
     width:30px; height:30px; margin:0 auto 10px;
     border:4px solid var(--line); border-top-color:var(--marca);
@@ -311,24 +315,24 @@
   /* ---------- Configurações ---------- */
   .store-banner{
     display:flex; align-items:center; gap:12px;
-    border-radius:16px; padding:12px 16px; margin-bottom:16px;
-    border:1px solid var(--line);
+    border-radius:20px; padding:14px 16px; margin-bottom:16px;
+    border:1.5px solid var(--line);
   }
   .store-banner .sb-text{margin:0}
-  .store-banner strong{font-family:"Baloo 2", system-ui, sans-serif; display:block; font-size:1rem; font-weight:700; line-height:1.3}
-  .store-banner small{display:block; font-size:.875rem; font-weight:600; opacity:.8; margin-top:1px}
-  .store-banner.open{background:#dcf5df; color:var(--green); border-color:#9bd8a5}
-  .store-banner.closed{background:#ffe0e8; color:var(--marca-dark); border-color:#f2a5b8}
+  .store-banner strong{font-family:"Baloo 2", "Nunito", system-ui, sans-serif; display:block; font-size:1rem; font-weight:700; line-height:1.3}
+  .store-banner small{display:block; font-size:.875rem; font-weight:600; opacity:.85; margin-top:1px}
+  .store-banner.open{background:#e7f7ec; color:#0d5c2c; border-color:#9bd8a5}
+  .store-banner.closed{background:#fdecec; color:#8f030d; border-color:#f3b6b6}
   .cfg-card{margin-bottom:16px}
   .cfg-head{display:flex; align-items:flex-start; gap:12px}
   .cfg-head .grow{flex:1; min-width:0}
   .cfg-ico{
-    width:40px; height:40px; flex:none;
-    border-radius:12px; background:var(--alt); color:var(--marca);
+    width:42px; height:42px; flex:none;
+    border-radius:14px; background:#fff4d6; color:var(--marca);
     display:inline-flex; align-items:center; justify-content:center;
   }
-  .cfg-card h3{font-family:"Baloo 2", system-ui, sans-serif; margin:0; font-size:1rem; font-weight:700; line-height:1.3}
-  .cfg-card .desc{margin:2px 0 0; color:var(--dim); font-size:.875rem; line-height:1.45}
+  .cfg-card h3{font-family:"Baloo 2", "Nunito", system-ui, sans-serif; margin:0; font-size:1rem; font-weight:700; line-height:1.3}
+  .cfg-card .desc{margin:2px 0 0; color:var(--dim); font-size:.875rem; line-height:1.5; font-weight:600}
   .switch{
     position:relative; flex:none;
     width:56px; height:32px; min-height:32px;
@@ -343,83 +347,82 @@
   @media (prefers-reduced-motion: reduce){ .switch, .switch .knob{transition:none} }
   .switch.on{background:var(--marca)}
   .switch.on .knob{left:28px}
-  .seg{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:12px}
+  .seg{display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; margin-top:12px; background:var(--alt); border:1.5px solid var(--line); border-radius:999px; padding:5px}
   .seg button{
-    border:1px solid var(--line); background:var(--surface); color:var(--dim);
-    border-radius:12px; padding:8px 6px; font-weight:700; font-size:.875rem; min-height:2.75rem;
+    border:none; background:transparent; color:var(--dim);
+    border-radius:999px; padding:8px 6px; font-weight:700; font-size:.875rem; min-height:2.75rem;
   }
-  .seg button.active{background:var(--marca); border-color:var(--marca); color:#fff}
+  .seg button.active{background:var(--marca); color:#fff; box-shadow:0 3px 0 var(--marca-deep)}
   .cfg-fields{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px}
-  .cfg-fields label{font-family:"Baloo 2", system-ui, sans-serif; display:block; font-weight:700; font-size:.875rem}
+  .cfg-fields label{font-family:"Baloo 2", "Nunito", system-ui, sans-serif; display:block; font-weight:700; font-size:.875rem}
   .cfg-fields input{
     width:100%; margin-top:4px;
-    border:1px solid var(--line); background:var(--surface); color:var(--ink);
-    border-radius:12px; padding:10px 12px;
-    font-size:1rem; font-family:inherit; outline:none;
-    box-shadow:var(--shadow-sm);
+    border:1.5px solid var(--line); background:var(--field); color:var(--ink);
+    border-radius:14px; padding:10px 12px;
+    font-size:1rem; font-family:"Nunito", system-ui, sans-serif; font-weight:600; outline:none;
   }
-  .cfg-fields input:focus{border-color:var(--marca)}
+  .cfg-fields input:focus{border-color:var(--marca); box-shadow:0 0 0 3px rgba(255,196,0,.45)}
   .cfg-fields input:disabled{opacity:.5}
   .cfg-fields input.upper{text-transform:uppercase}
   .prod-list{list-style:none; margin:4px 0 0; padding:0}
-  .item-row{padding:12px 0; border-top:1px solid var(--line)}
+  .item-row{padding:14px 0; border-top:1px solid var(--line)}
   .item-row:first-child{border-top:none}
   .item-main{display:flex; align-items:center; gap:12px}
   .item-main .grow{flex:1; min-width:0}
-  .item-row .nm{font-family:"Baloo 2", system-ui, sans-serif; font-weight:700; font-size:.875rem; line-height:1.3}
-  .item-row .desc2{color:var(--dim); font-size:.82rem; line-height:1.4; margin-top:2px}
-  .item-row .preco{font-family:"Baloo 2", system-ui, sans-serif; font-weight:800; font-size:.85rem; color:var(--marca); margin-top:2px}
-  .item-row .st{font-weight:600; font-size:.75rem; margin-top:1px}
+  .item-row .nm{font-family:"Baloo 2", "Nunito", system-ui, sans-serif; font-weight:700; font-size:.9rem; line-height:1.3}
+  .item-row .desc2{color:var(--dim); font-size:.82rem; font-weight:600; line-height:1.45; margin-top:2px}
+  .item-row .preco{font-family:"Baloo 2", "Nunito", system-ui, sans-serif; font-weight:800; font-size:.88rem; color:var(--marca); margin-top:2px}
+  .item-row .st{font-weight:700; font-size:.75rem; margin-top:1px}
   .item-row .st.ok{color:var(--green)}
   .item-row .st.off{color:var(--marca-dark)}
-  .item-thumb{width:56px; height:56px; border-radius:12px; object-fit:cover; border:1px solid var(--line); background:var(--alt); flex:none}
+  .item-thumb{width:58px; height:58px; border-radius:14px; object-fit:cover; border:1.5px solid var(--line); background:var(--alt); flex:none}
   .item-thumb-ph{
-    width:56px; height:56px; border-radius:12px; flex:none;
-    border:1px dashed var(--line); background:var(--alt); color:var(--dim);
+    width:58px; height:58px; border-radius:14px; flex:none;
+    border:1.5px dashed var(--line); background:var(--alt); color:var(--dim);
     display:flex; align-items:center; justify-content:center;
   }
   .antec-row{display:flex; align-items:center; gap:12px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line)}
   .antec-row .grow{flex:1; min-width:0}
-  .antec-label{font-family:"Baloo 2", system-ui, sans-serif; font-weight:700; font-size:.82rem; display:flex; align-items:center; gap:5px; color:var(--ink)}
-  .antec-row .st{font-weight:600; font-size:.75rem; margin-top:1px}
+  .antec-label{font-family:"Baloo 2", "Nunito", system-ui, sans-serif; font-weight:700; font-size:.82rem; display:flex; align-items:center; gap:5px; color:var(--ink)}
+  .antec-row .st{font-weight:700; font-size:.75rem; margin-top:1px}
   .antec-row .st.ok{color:var(--green)}
   .antec-row .st.off{color:var(--dim)}
   .preco-edit{display:flex; align-items:flex-end; gap:10px; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line)}
-  .preco-edit label{font-family:"Baloo 2", system-ui, sans-serif; font-weight:700; font-size:.82rem; display:block}
+  .preco-edit label{font-family:"Baloo 2", "Nunito", system-ui, sans-serif; font-weight:700; font-size:.82rem; display:block}
   .preco-edit .preco-field{display:flex; align-items:center; gap:6px; margin-top:4px}
   .preco-edit .preco-field span{font-weight:800; color:var(--marca); font-size:.95rem}
   .preco-edit input{
     width:110px;
-    border:1px solid var(--line); background:var(--surface); color:var(--ink);
-    border-radius:12px; padding:9px 12px;
-    font-size:1rem; font-family:inherit; outline:none;
-    box-shadow:var(--shadow-sm);
+    border:1.5px solid var(--line); background:var(--field); color:var(--ink);
+    border-radius:14px; padding:9px 12px;
+    font-size:1rem; font-family:"Nunito", system-ui, sans-serif; font-weight:600; outline:none;
   }
-  .preco-edit input:focus{border-color:var(--marca)}
-  .preco-edit .preco-hint{color:var(--dim); font-size:.75rem; font-weight:600; line-height:1.35; padding-bottom:10px}
+  .preco-edit input:focus{border-color:var(--marca); box-shadow:0 0 0 3px rgba(255,196,0,.45)}
+  .preco-edit .preco-hint{color:var(--dim); font-size:.75rem; font-weight:600; line-height:1.4; padding-bottom:10px}
   .foto-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px}
   .btn-foto{
     display:inline-flex; align-items:center; gap:6px;
-    border:1px solid var(--marca); background:var(--surface); color:var(--marca);
+    border:1.5px solid var(--marca); background:var(--surface); color:var(--marca);
     border-radius:999px; padding:8px 16px; min-height:2.5rem;
     font-weight:700; font-size:.875rem;
   }
   .btn-foto:disabled{opacity:.55}
-  .foto-status{font-weight:600; font-size:.8rem; color:var(--dim); line-height:1.35}
+  .foto-status{font-weight:700; font-size:.8rem; color:var(--dim); line-height:1.4}
   .foto-status.ok{color:var(--green)}
   .foto-status.err{color:var(--marca-dark)}
-  .cfg-note{display:flex; align-items:center; gap:6px; color:var(--dim); font-size:.75rem; margin:2px 2px 0}
+  .cfg-note{display:flex; align-items:center; gap:6px; color:var(--dim); font-size:.78rem; font-weight:600; margin:2px 2px 0}
 
   .toast{
     position:fixed; left:50%; transform:translateX(-50%);
     bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 16px);
     z-index:60;
     background:var(--ink); color:#fff;
-    border-radius:12px; padding:12px 16px;
-    font-weight:600; font-size:.92rem;
+    border-radius:14px; padding:12px 16px;
+    font-weight:700; font-size:.92rem;
     width:min(480px, calc(100% - 28px));
     text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.3);
   }
+
 </style>
 </head>
 <body>
