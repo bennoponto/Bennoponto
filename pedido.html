@@ -1258,10 +1258,10 @@
       ];
       var REFRI_PRICE = 8;
       var REFRIS = [
-        { id: "refri_cola",    name: "Refrigerante de cola" },
-        { id: "refri_guarana", name: "Refrigerante de guaraná" },
-        { id: "refri_laranja", name: "Refrigerante de laranja" },
-        { id: "refri_uva", name: "Refrigerante de uva" }
+        { id: "refri_cola",    name: "Refrigerante Indaiá de cola" },
+        { id: "refri_guarana", name: "Refrigerante Indaiá de guaraná" },
+        { id: "refri_laranja", name: "Refrigerante Indaiá de laranja" },
+        { id: "refri_uva", name: "Refrigerante Indaiá de uva" }
       ];
 
       /* ---------- Preços editáveis de TODOS os itens ----------
@@ -1540,7 +1540,7 @@
       })();
       /* ---------- Refrigerantes: cola, guaraná, laranja e uva ----------
          Mesma lógica dos demais itens: quantidade +/-, foto própria
-         da garrafa (sem marca) por sabor, selo "Esgotado no momento"
+         da garrafa Indaiá por sabor, selo "Esgotado no momento"
          quando item_refri_*=nao na Config, selo "Pix antecipado"
          quando antecipado_refri_*=sim e preço editável preco_refri_*. */
       (function () {
@@ -1552,10 +1552,10 @@
           card.className = "item pcard";
           card.id = "frow-" + r.id;
           card.innerHTML =
-            '<img class="flavor-photo" id="photo-' + r.id + '" data-pos="center" src="' + defaultPhotoFor(r.id) + '" alt="Garrafa de ' + r.name.toLowerCase() + ' sem marca, ao lado de um copo com gelo" style="object-position:center" loading="lazy" />' +
+            '<img class="flavor-photo" id="photo-' + r.id + '" data-pos="center" src="' + defaultPhotoFor(r.id) + '" alt="Garrafa de ' + r.name + ', ao lado de um copo com gelo" style="object-position:center" loading="lazy" />' +
             '<div class="pcard-body">' +
               '<div class="item-top"><h3>' + r.name + '</h3><span class="item-badges"><span class="antecipado-badge" id="ant-' + r.id + '" hidden>Pix antecipado</span><span class="sold-out-badge" id="so-' + r.id + '" hidden>Esgotado no momento</span></span></div>' +
-              '<p>Garrafa de 2 litros, para acompanhar seus salgados.</p>' +
+              '<p>Indaiá — garrafa de 2 litros, para acompanhar seus salgados.</p>' +
               '<div class="pcard-foot"><span class="price" id="price-' + r.id + '">' + money(PRICES[r.id]) + ' cada</span>' + stepperHtml(r.id, r.name) + '</div>' +
               '<span class="flavor-sub" id="lt-' + r.id + '"></span>' +
             '</div>';
@@ -2837,6 +2837,11 @@
               if (target === "coxinha") target = "coxinha de frango";
               if (target === "enroladinho") target = "enroladinho de salsicha";
               if (target === "bolinha mista") target = "bolinha mista de queijo e presunto";
+              /* Pedidos antigos traziam o refrigerante sem a marca Indaiá no texto */
+              if (target === "refrigerante de cola") target = "refrigerante indaiá de cola";
+              if (target === "refrigerante de guaraná") target = "refrigerante indaiá de guaraná";
+              if (target === "refrigerante de laranja") target = "refrigerante indaiá de laranja";
+              if (target === "refrigerante de uva") target = "refrigerante indaiá de uva";
               FLAVORS.forEach(function (f) { if (norm(f.name) === target) qty[f.id] = n; });
               REFRIS.forEach(function (r) { if (norm(r.name) === target) qty[r.id] = n; });
               manualActiveItems().forEach(function (it) { if (norm(it.nome) === target) qty[it.id] = n; });
