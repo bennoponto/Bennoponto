@@ -1555,7 +1555,7 @@
             '<img class="flavor-photo" id="photo-' + r.id + '" data-pos="center" src="' + defaultPhotoFor(r.id) + '" alt="Garrafa de ' + r.name.toLowerCase() + ' sem marca, ao lado de um copo com gelo" style="object-position:center" loading="lazy" />' +
             '<div class="pcard-body">' +
               '<div class="item-top"><h3>' + r.name + '</h3><span class="item-badges"><span class="antecipado-badge" id="ant-' + r.id + '" hidden>Pix antecipado</span><span class="sold-out-badge" id="so-' + r.id + '" hidden>Esgotado no momento</span></span></div>' +
-              '<p>Para acompanhar seus salgados.</p>' +
+              '<p>Garrafa de 2 litros, para acompanhar seus salgados.</p>' +
               '<div class="pcard-foot"><span class="price" id="price-' + r.id + '">' + money(PRICES[r.id]) + ' cada</span>' + stepperHtml(r.id, r.name) + '</div>' +
               '<span class="flavor-sub" id="lt-' + r.id + '"></span>' +
             '</div>';
@@ -3004,7 +3004,7 @@
             if (qty[f.id] > 0) items.push(qty[f.id] + "x " + f.name);
           });
           REFRIS.forEach(function (r) {
-            if (qty[r.id] > 0) items.push(qty[r.id] + "x " + r.name);
+            if (qty[r.id] > 0) items.push(qty[r.id] + "x " + r.name + " (2 litros)");
           });
           manualActiveItems().forEach(function (it) {
             if (qty[it.id] > 0) items.push(qty[it.id] + "x " + it.nome);
@@ -3058,7 +3058,7 @@
             if (qty[f.id] > 0) items.push(qty[f.id] + "x " + f.name);
           });
           REFRIS.forEach(function (r) {
-            if (qty[r.id] > 0) items.push(qty[r.id] + "x " + r.name);
+            if (qty[r.id] > 0) items.push(qty[r.id] + "x " + r.name + " (2 litros)");
           });
           manualActiveItems().forEach(function (it) {
             if (qty[it.id] > 0) items.push(qty[it.id] + "x " + it.nome);
@@ -3116,7 +3116,7 @@
           if (qty[f.id] > 0) lines.push("• " + qty[f.id] + "x " + f.name + " — " + money(qty[f.id] * PRICES[f.id]));
         });
         REFRIS.forEach(function (r) {
-          if (qty[r.id] > 0) lines.push("• " + qty[r.id] + "x " + r.name + " — " + money(qty[r.id] * PRICES[r.id]));
+          if (qty[r.id] > 0) lines.push("• " + qty[r.id] + "x " + r.name + " (2 litros) — " + money(qty[r.id] * PRICES[r.id]));
         });
         manualActiveItems().forEach(function (it) {
           if (qty[it.id] > 0) lines.push("• " + qty[it.id] + "x " + it.nome + " — " + money(qty[it.id] * PRICES[it.id]));
