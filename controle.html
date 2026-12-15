@@ -364,6 +364,9 @@
   .cfg-fields input:focus{border-color:var(--marca); box-shadow:0 0 0 3px rgba(255,196,0,.45)}
   .cfg-fields input:disabled{opacity:.5}
   .cfg-fields input.upper{text-transform:uppercase}
+  .cfg-fields .wide{grid-column:1 / -1}
+  .manual-add-btn{width:100%; margin-top:12px}
+  .btn-foto.danger{border-color:#e8c95a; color:#6b4a00; background:#fff4d6}
   .prod-list{list-style:none; margin:4px 0 0; padding:0}
   .item-row{padding:14px 0; border-top:1px solid var(--line)}
   .item-row:first-child{border-top:none}
@@ -579,6 +582,7 @@
     antecipado_refri_cola: false,
     antecipado_refri_guarana: false,
     antecipado_refri_laranja: false,
+    antecipado_refri_uva: false,
     clube_ativo: true,
     tempo_ativo: true,
     tempo_min: 40,
@@ -595,6 +599,7 @@
     item_refri_cola: true,
     item_refri_guarana: true,
     item_refri_laranja: true,
+    item_refri_uva: true,
     foto_kit_festa: "",
     foto_kit_festa_sem_refri: "",
     foto_promocao: "",
@@ -605,6 +610,7 @@
     foto_refri_cola: "",
     foto_refri_guarana: "",
     foto_refri_laranja: "",
+    foto_refri_uva: "",
     preco_kit_festa: 40,
     preco_kit_festa_sem_refri: 40,
     preco_promocao: 30,
@@ -614,11 +620,12 @@
     preco_bolinha_mista: 5,
     preco_refri_cola: 8,
     preco_refri_guarana: 8,
-    preco_refri_laranja: 8
+    preco_refri_laranja: 8,
+    preco_refri_uva: 8
   };
-  var CFG_BOOL_KEYS = ["horario_ativo","cupom_ativo","retirada_antecipado","antecipado_kit_festa","antecipado_kit_festa_sem_refri","antecipado_promocao","antecipado_coxinha_frango","antecipado_rissole_carne","antecipado_enroladinho_salsicha","antecipado_bolinha_mista","antecipado_refri_cola","antecipado_refri_guarana","antecipado_refri_laranja","clube_ativo","tempo_ativo","avaliacao_ativo","fotos_ativo",
-    "item_kit_festa","item_kit_festa_sem_refri","item_promocao","item_coxinha_frango","item_rissole_carne","item_enroladinho_salsicha","item_bolinha_mista","item_refri_cola","item_refri_guarana","item_refri_laranja"];
-  var CFG_PRECO_KEYS = ["preco_kit_festa","preco_kit_festa_sem_refri","preco_promocao","preco_coxinha_frango","preco_rissole_carne","preco_enroladinho_salsicha","preco_bolinha_mista","preco_refri_cola","preco_refri_guarana","preco_refri_laranja"];
+  var CFG_BOOL_KEYS = ["horario_ativo","cupom_ativo","retirada_antecipado","antecipado_kit_festa","antecipado_kit_festa_sem_refri","antecipado_promocao","antecipado_coxinha_frango","antecipado_rissole_carne","antecipado_enroladinho_salsicha","antecipado_bolinha_mista","antecipado_refri_cola","antecipado_refri_guarana","antecipado_refri_laranja","antecipado_refri_uva","clube_ativo","tempo_ativo","avaliacao_ativo","fotos_ativo",
+    "item_kit_festa","item_kit_festa_sem_refri","item_promocao","item_coxinha_frango","item_rissole_carne","item_enroladinho_salsicha","item_bolinha_mista","item_refri_cola","item_refri_guarana","item_refri_laranja","item_refri_uva"];
+  var CFG_PRECO_KEYS = ["preco_kit_festa","preco_kit_festa_sem_refri","preco_promocao","preco_coxinha_frango","preco_rissole_carne","preco_enroladinho_salsicha","preco_bolinha_mista","preco_refri_cola","preco_refri_guarana","preco_refri_laranja","preco_refri_uva"];
   var CFG_ITEMS = [
     { key: "item_kit_festa", slug: "kit_festa", fotoKey: "foto_kit_festa", antecKey: "antecipado_kit_festa", precoKey: "preco_kit_festa", precoPadrao: 40, label: "Kit Festa", desc: "Kit de mini salgados de festa. Com entrega e refrigerante inclusos." },
     { key: "item_kit_festa_sem_refri", slug: "kit_festa_sem_refri", fotoKey: "foto_kit_festa_sem_refri", fotoFallback: "foto_kit_festa", antecKey: "antecipado_kit_festa_sem_refri", precoKey: "preco_kit_festa_sem_refri", precoPadrao: 40, label: "Kit Festa sem refrigerante", desc: "Kit de mini salgados · com entrega · sem refrigerante" },
@@ -629,7 +636,8 @@
     { key: "item_bolinha_mista", slug: "bolinha_mista", fotoKey: "foto_bolinha_mista", antecKey: "antecipado_bolinha_mista", precoKey: "preco_bolinha_mista", precoPadrao: 5, precoSuffix: " cada", label: "Bolinha mista de queijo e presunto (200g)", desc: "Salgados grandes de 200g, um a um." },
     { key: "item_refri_cola", slug: "refri_cola", fotoKey: "foto_refri_cola", antecKey: "antecipado_refri_cola", precoKey: "preco_refri_cola", precoPadrao: 8, label: "Refrigerante de cola", desc: "Garrafa de refrigerante sabor cola, gelada." },
     { key: "item_refri_guarana", slug: "refri_guarana", fotoKey: "foto_refri_guarana", antecKey: "antecipado_refri_guarana", precoKey: "preco_refri_guarana", precoPadrao: 8, label: "Refrigerante de guaraná", desc: "Garrafa de refrigerante sabor guaraná, gelada." },
-    { key: "item_refri_laranja", slug: "refri_laranja", fotoKey: "foto_refri_laranja", antecKey: "antecipado_refri_laranja", precoKey: "preco_refri_laranja", precoPadrao: 8, label: "Refrigerante de laranja", desc: "Garrafa de refrigerante sabor laranja, gelada." }
+    { key: "item_refri_laranja", slug: "refri_laranja", fotoKey: "foto_refri_laranja", antecKey: "antecipado_refri_laranja", precoKey: "preco_refri_laranja", precoPadrao: 8, label: "Refrigerante de laranja", desc: "Garrafa de refrigerante sabor laranja, gelada." },
+    { key: "item_refri_uva", slug: "refri_uva", fotoKey: "foto_refri_uva", antecKey: "antecipado_refri_uva", precoKey: "preco_refri_uva", precoPadrao: 8, label: "Refrigerante de uva", desc: "Garrafa de refrigerante sabor uva, gelada." }
   ];
   var fotoPreview = {}; // slug -> dataURL local (prévia imediata após envio)
   var fotoTargetSlug = null;
@@ -639,6 +647,11 @@
   var cfgPending = {}; // chave -> {value, at} (mudanças otimistas aguardando a planilha)
   var cfgLoaded = false;
   var cfgRendered = false;
+
+  /* ---------- itens manuais (chave itens_manuais da aba Config) ---------- */
+  var itensManuais = []; // lista efetiva exibida (planilha + cópia otimista)
+  var itensManuaisLidos = []; // última lista lida da planilha
+  var itensManuaisPending = null; // {list, at} — cópia otimista aguardando a planilha
 
   var $ = function(id){ return document.getElementById(id); };
 
@@ -1025,6 +1038,42 @@
     var h = p[0].length < 2 ? "0" + p[0] : p[0];
     return h + ":" + String(p[1] || "00").slice(0, 2);
   }
+  function parseItensManuais(raw){
+    if(!raw) return [];
+    var arr;
+    try{ arr = JSON.parse(String(raw)); }catch(e){ return []; }
+    if(!arr || Object.prototype.toString.call(arr) !== "[object Array]") return [];
+    var out = [];
+    arr.forEach(function(x){
+      if(!x || typeof x !== "object") return;
+      var id = String(x.id || "").trim();
+      var nome = String(x.nome || "").trim();
+      if(!id || !nome) return;
+      var pc = parseInt(x.precoCentavos, 10);
+      if(isNaN(pc) || pc < 0) pc = 0;
+      out.push({
+        id: id,
+        nome: nome,
+        precoCentavos: pc,
+        descricao: String(x.descricao || ""),
+        ativo: x.ativo !== false,
+        fotoUrl: String(x.fotoUrl || "")
+      });
+    });
+    return out;
+  }
+  function findManual(id){
+    for(var i = 0; i < itensManuais.length; i++) if(String(itensManuais[i].id) === String(id)) return itensManuais[i];
+    return null;
+  }
+  function manualClone(m){
+    return { id: m.id, nome: m.nome, precoCentavos: m.precoCentavos, descricao: m.descricao, ativo: m.ativo, fotoUrl: m.fotoUrl };
+  }
+  function manualFotoSrc(m){
+    if(fotoPreview[m.id]) return fotoPreview[m.id];
+    return m.fotoUrl ? String(m.fotoUrl).trim() : "";
+  }
+
   function rowsToConfig(rows){
     var map = {};
     rows.forEach(function(r){
@@ -1052,6 +1101,7 @@
       }
     });
     CFG_ITEMS.forEach(function(it){ if(it.fotoKey in map && map[it.fotoKey]) out[it.fotoKey] = map[it.fotoKey]; });
+    itensManuaisLidos = parseItensManuais(map.itens_manuais);
     return out;
   }
 
@@ -1075,6 +1125,16 @@
           }
         });
         cfg = fresh;
+        if(itensManuaisPending){
+          if(JSON.stringify(itensManuaisLidos) === JSON.stringify(itensManuaisPending.list) || Date.now() - itensManuaisPending.at > 2 * 60 * 1000){
+            itensManuaisPending = null;
+            itensManuais = itensManuaisLidos;
+          } else {
+            itensManuais = itensManuaisPending.list;
+          }
+        } else {
+          itensManuais = itensManuaisLidos;
+        }
         cfgLoaded = true;
         if(!$("configView").classList.contains("hidden")){
           var ae = document.activeElement;
@@ -1148,6 +1208,118 @@
     });
   }
 
+  /* ---------- itens manuais: envio (ADMIN ITENS) e tela ---------- */
+  function sendItensManuais(){
+    var body = new URLSearchParams();
+    body.set("entry.2084344861", "ADMIN Herbert");
+    body.set("entry.1277500255", "");
+    body.set("entry.269043043", "");
+    body.set("entry.535561223", "ADMIN ITENS " + JSON.stringify(itensManuais));
+    body.set("entry.1266055403", "");
+    body.set("entry.671587369", "");
+    body.set("entry.1814097994", "");
+    body.set("entry.397530984", "");
+    body.set("entry.279888012", "ADMIN: atualizar itens manuais (" + itensManuais.length + " itens)");
+    body.set("fvv", "1");
+    body.set("pageHistory", "0");
+    body.set("submit", "Submit");
+    return fetch(FORM_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: body.toString()
+    });
+  }
+
+  function updateItensManuais(novaLista, okMsg){
+    itensManuais = novaLista;
+    itensManuaisPending = { list: novaLista, at: Date.now() };
+    renderConfig();
+    showCfgMsg("✅ " + okMsg + " Reflete na página do cliente em até 1 minuto.", "ok");
+    showToast("Itens atualizados — reflete em até 1 minuto");
+    sendItensManuais().catch(function(){
+      showToast("Envio feito. Se não refletir em 1 min, avise o Alexandre.");
+    });
+  }
+
+  function addManualItem(){
+    var nomeEl = $("manualNome"), precoEl = $("manualPreco"), descEl = $("manualDesc");
+    var nome = nomeEl ? String(nomeEl.value || "").trim() : "";
+    var pv = precoEl ? parsePrecoInput(precoEl.value) : NaN;
+    if(!nome){ showToast("Digite o nome do item para adicionar."); if(nomeEl) nomeEl.focus(); return; }
+    if(isNaN(pv)){ showToast("Digite um preço válido para o item."); if(precoEl) precoEl.focus(); return; }
+    var novo = {
+      id: "manual_" + Date.now(),
+      nome: nome,
+      precoCentavos: Math.round(pv * 100),
+      descricao: descEl ? String(descEl.value || "").trim() : "",
+      ativo: true,
+      fotoUrl: ""
+    };
+    var lista = itensManuais.map(manualClone);
+    lista.push(novo);
+    updateItensManuais(lista, "Item <b>" + esc(nome) + "</b> adicionado.");
+  }
+
+  function toggleManualItem(id){
+    var m = findManual(id);
+    if(!m) return;
+    var lista = itensManuais.map(function(x){
+      var c = manualClone(x);
+      if(c.id === m.id) c.ativo = !c.ativo;
+      return c;
+    });
+    updateItensManuais(lista, "Item <b>" + esc(m.nome) + "</b> " + (!m.ativo ? "ativado." : "desativado."));
+  }
+
+  function deleteManualItem(id){
+    var m = findManual(id);
+    if(!m) return;
+    delete fotoPreview[m.id];
+    var lista = itensManuais.filter(function(x){ return x.id !== m.id; }).map(manualClone);
+    updateItensManuais(lista, "Item <b>" + esc(m.nome) + "</b> excluído.");
+  }
+
+  function manualRowHTML(m){
+    var src = manualFotoSrc(m);
+    var thumb = src
+      ? '<img class="item-thumb" data-manual-thumb="' + esc(m.id) + '" src="' + esc(src) + '" alt="Foto de ' + esc(m.nome) + '" loading="lazy" />'
+      : '<div class="item-thumb-ph" data-manual-thumb="' + esc(m.id) + '" aria-hidden="true">' + icon("image", 24) + '</div>';
+    var preco = m.precoCentavos / 100;
+    var html = '<li class="item-row" data-manual-row="' + esc(m.id) + '"><div class="item-main">' + thumb
+      + '<div class="grow"><div class="nm">' + esc(m.nome) + '</div>'
+      + (m.descricao ? '<div class="desc2">' + esc(m.descricao) + '</div>' : '')
+      + '<div class="preco" data-manual-preco-label="' + esc(m.id) + '">' + money(preco) + '</div>'
+      + '<div class="st ' + (m.ativo ? "ok" : "off") + '" data-manual-status="' + esc(m.id) + '">' + (m.ativo ? "Disponível para pedidos" : "Desativado") + '</div></div>'
+      + '<button type="button" class="switch' + (m.ativo ? " on" : "") + '" role="switch" aria-checked="' + (m.ativo ? "true" : "false") + '" aria-label="Ativar ou desativar ' + esc(m.nome) + '" data-manual-toggle="' + esc(m.id) + '"><span class="knob"></span></button>'
+      + '</div>'
+      + '<div class="foto-actions"><button type="button" class="btn-foto" data-foto-btn="' + esc(m.id) + '">' + icon("camera", 16) + (src ? "Alterar foto" : "Adicionar foto") + '</button>'
+      + '<button type="button" class="btn-foto" data-manual-del="' + esc(m.id) + '">' + icon("ban", 16) + 'Excluir</button>'
+      + '<span class="foto-status" data-foto-status-for="' + esc(m.id) + '"></span></div>'
+      + '<div class="preco-edit"><div><label for="mpreco-' + esc(m.id) + '">Preço</label>'
+      + '<div class="preco-field"><span>R$</span><input type="text" id="mpreco-' + esc(m.id) + '" inputmode="decimal" data-manual-preco="' + esc(m.id) + '" value="' + preco.toFixed(2).replace(".", ",") + '" autocomplete="off" aria-label="Preço de ' + esc(m.nome) + ' em reais" /></div></div>'
+      + '<span class="preco-hint">Altere e saia do campo para salvar — o novo preço vale na página do cliente em até 1 minuto.</span></div>'
+      + '</li>';
+    return html;
+  }
+
+  function manualSectionHTML(){
+    var html = '<div class="card cfg-card">' + cfgHead("package", "Itens adicionados por você", "Itens extras criados por você e pelo Alexandre aparecem na página do cliente, na seção “Mais itens”. Preencha o nome e o preço e toque em Adicionar item; depois dá pra trocar a foto, editar o preço, desativar ou excluir.")
+      + '<div class="cfg-fields">'
+      + '<label>Nome do item<input type="text" id="manualNome" placeholder="Ex.: Pastel de feira" autocomplete="off" /></label>'
+      + '<label>Preço (R$)<input type="text" id="manualPreco" inputmode="decimal" placeholder="Ex.: 6,00" autocomplete="off" /></label>'
+      + '<label class="wide">Descrição curta (opcional)<input type="text" id="manualDesc" placeholder="Ex.: Unidade de 100g, bem recheado" autocomplete="off" /></label>'
+      + '</div>'
+      + '<button type="button" class="btn btn-next manual-add-btn" data-manual-add>Adicionar item</button>';
+    if(itensManuais.length){
+      html += '<ul class="prod-list">' + itensManuais.map(manualRowHTML).join("") + '</ul>';
+    } else {
+      html += '<p class="desc" style="margin-top:12px">Nenhum item manual ainda — os itens que você adicionar aparecem aqui e na página do cliente.</p>';
+    }
+    html += '</div>';
+    return html;
+  }
+
   /* ---------- fotos dos produtos ---------- */
   function getFotoSrc(it){
     if(fotoPreview[it.slug]) return fotoPreview[it.slug];
@@ -1194,6 +1366,10 @@
   function compressAndSendFoto(slug, file){
     var it = null;
     CFG_ITEMS.forEach(function(x){ if(x.slug === slug) it = x; });
+    if(!it){
+      var man = findManual(slug);
+      if(man) it = { label: man.nome };
+    }
     if(!it || !file) return;
     if(fotoUploading){ showToast("Aguarde o envio da foto anterior terminar."); return; }
     if(file.type && file.type.indexOf("image/") !== 0){ setFotoStatus(slug, "Escolha um arquivo de imagem.", "err"); return; }
@@ -1351,6 +1527,8 @@
     });
     html += '</ul></div>';
 
+    html += manualSectionHTML();
+
     html += toggleCardHTML("wallet", "Pagamento antecipado na retirada", "Pedidos pra retirada (inclui a Promoção) só confirmam com Pix antecipado, pra evitar desistência.", "retirada_antecipado");
     html += toggleCardHTML("gift", "Clube do Bem", "Promoção de fidelidade: a cada compra pelo site, o cliente ganha 1 selinho. Juntando 10 selinhos (10 compras), ele ganha 50 salgados grátis. Desligue para esconder o Clube do Bem da página do cliente.", "clube_ativo");
     html += toggleCardHTML("star", "Avaliação pós-entrega", "Depois que o pedido é entregue, a página do cliente pede uma avaliação com estrelinhas.", "avaliacao_ativo");
@@ -1413,6 +1591,33 @@
       if(lbl) lbl.textContent = precoTexto(it);
       var pin = body.querySelector('[data-preco-input="' + it.precoKey + '"]');
       if(pin && document.activeElement !== pin) pin.value = precoInputValor(it);
+    });
+    itensManuais.forEach(function(m){
+      var holder = body.querySelector('[data-manual-thumb="' + m.id + '"]');
+      if(!holder) return;
+      var src = manualFotoSrc(m);
+      if(src){
+        if(holder.tagName === "IMG"){
+          if(holder.getAttribute("src") !== src) holder.setAttribute("src", src);
+        } else {
+          var im = document.createElement("img");
+          im.className = "item-thumb";
+          im.setAttribute("data-manual-thumb", m.id);
+          im.setAttribute("src", src);
+          im.setAttribute("alt", "Foto de " + m.nome);
+          im.setAttribute("loading", "lazy");
+          holder.replaceWith(im);
+        }
+      }
+      var mlbl = body.querySelector('[data-manual-preco-label="' + m.id + '"]');
+      if(mlbl) mlbl.textContent = money(m.precoCentavos / 100);
+      var mst = body.querySelector('[data-manual-status="' + m.id + '"]');
+      if(mst){
+        mst.textContent = m.ativo ? "Disponível para pedidos" : "Desativado";
+        mst.className = "st " + (m.ativo ? "ok" : "off");
+      }
+      var mpin = body.querySelector('[data-manual-preco="' + m.id + '"]');
+      if(mpin && document.activeElement !== mpin) mpin.value = (m.precoCentavos / 100).toFixed(2).replace(".", ",");
     });
     var inps = body.querySelectorAll("[data-cfg-input]");
     for(var n = 0; n < inps.length; n++){
@@ -1718,6 +1923,21 @@
       $("fotoFileInput").click();
       return;
     }
+    var madd = e.target.closest("[data-manual-add]");
+    if(madd){ addManualItem(); return; }
+    var mtg = e.target.closest("[data-manual-toggle]");
+    if(mtg){ toggleManualItem(mtg.getAttribute("data-manual-toggle")); return; }
+    var mdel = e.target.closest("[data-manual-del]");
+    if(mdel){
+      if(mdel.getAttribute("data-confirm") === "1"){
+        deleteManualItem(mdel.getAttribute("data-manual-del"));
+      } else {
+        mdel.setAttribute("data-confirm", "1");
+        mdel.classList.add("danger");
+        mdel.innerHTML = icon("ban", 16) + "Confirmar exclusão";
+      }
+      return;
+    }
     var sw = e.target.closest("[data-toggle]");
     if(sw){
       var k = sw.getAttribute("data-toggle");
@@ -1736,6 +1956,30 @@
   });
 
   $("configView").addEventListener("change", function(e){
+    var mp = e.target.closest("[data-manual-preco]");
+    if(mp){
+      var mid = mp.getAttribute("data-manual-preco");
+      var m = findManual(mid);
+      if(!m) return;
+      var mv = parsePrecoInput(mp.value);
+      if(isNaN(mv)){
+        mp.value = (m.precoCentavos / 100).toFixed(2).replace(".", ",");
+        showToast("Preço inválido — mantive o anterior.");
+        return;
+      }
+      var cent = Math.round(mv * 100);
+      if(cent !== m.precoCentavos){
+        var lista = itensManuais.map(function(x){
+          var c = manualClone(x);
+          if(c.id === m.id) c.precoCentavos = cent;
+          return c;
+        });
+        updateItensManuais(lista, "Preço de <b>" + esc(m.nome) + "</b> atualizado.");
+      } else {
+        mp.value = mv.toFixed(2).replace(".", ",");
+      }
+      return;
+    }
     var pin = e.target.closest("[data-preco-input]");
     if(pin){
       var pkey = pin.getAttribute("data-preco-input");
